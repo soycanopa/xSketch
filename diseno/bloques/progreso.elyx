@@ -1,0 +1,169 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/componentes/tipo.elyx" as kindTile
+import "diseno/componentes/miniatura.elyx" as mini
+import "diseno/recursos/iconos/listo.svg" as okIcon
+import "diseno/recursos/ilustraciones/puntos.svg" as dotsSvg
+
+export bar = frame {
+  left: 40px,
+  top: 40px,
+  width: 376px,
+  height: 6px,
+  fill: c.ui.control,
+  corner-radius: 3px,
+  overflow: .clip,
+  children: done,
+
+  done = frame {
+    left: 0px,
+    top: 0px,
+    width: 38%,
+    height: 6px,
+    fill: c.ui.accent,
+    corner-radius: 3px
+  }
+}
+
+// Un elemento de la cola: listo, en curso o en espera.
+@variants(stepActive, stepDone)
+export stepWaiting = frame {
+  left: 40px,
+  top: 80px,
+  width: 376px,
+  height: 40px,
+  layout: {
+    stack: {align-items: .center, item-gap: 12px, align-content: .center}
+  },
+  children: [tile, nameText, state],
+
+  tile = frame : kindTile.screenTile {}
+
+  nameText = text : t.strong {
+    width: 100%,
+    contents: "Wallet"
+  }
+
+  state = text : t.caption {
+    contents: "Waiting"
+  }
+}
+
+export stepActive = frame : stepWaiting {
+  left: 40px,
+  top: 140px,
+
+  state {
+    fill[0].color: c.ui.accent,
+    contents: "Creating layers…"
+  }
+
+  nameText {
+    contents: "Ticket"
+  }
+}
+
+export stepDone = frame : stepWaiting {
+  left: 40px,
+  top: 200px,
+  overrides: [insert(okGlyph, after = stepWaiting.state)],
+
+  nameText {
+    contents: "Departures"
+  }
+
+  state {
+    contents: "48 layers"
+  }
+
+  okGlyph = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.status.success,
+    contents: okIcon
+  }
+}
+
+// El elemento en curso, seleccionado sobre el lienzo como lo muestra Sketch.
+export heroCanvas = frame {
+  left: 480px,
+  top: 40px,
+  width: 440px,
+  height: 260px,
+  fill: c.ui.sunken,
+  overflow: .clip,
+  children: [dots, fade, shot, outline, tl, tr, bl, br],
+
+  dots = asset {
+    left: 0px,
+    top: 0px,
+    width: 440px,
+    height: 280px,
+    opacity: 0.12,
+    fill: c.ui.ink,
+    contents: dotsSvg
+  }
+
+  fade = frame {
+    left: 0px,
+    top: 160px,
+    width: 440px,
+    height: 100px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [stop(0%, opacity(c.ui.surface, 0%)), stop(100%, c.ui.surface)]
+      }
+    }
+  }
+
+  shot = frame : mini.ticket {
+    left: 172px,
+    top: 62px,
+    corner-radius: 0px
+  }
+
+  outline = frame {
+    left: 171px,
+    top: 61px,
+    width: 98px,
+    height: 152px,
+    border: c.ui.accent
+  }
+
+  tl = frame {
+    left: 168px,
+    top: 58px,
+    width: 7px,
+    height: 7px,
+    fill: .white,
+    border: c.ui.accent
+  }
+
+  tr = frame {
+    left: 265px,
+    top: 58px,
+    width: 7px,
+    height: 7px,
+    fill: .white,
+    border: c.ui.accent
+  }
+
+  bl = frame {
+    left: 168px,
+    top: 209px,
+    width: 7px,
+    height: 7px,
+    fill: .white,
+    border: c.ui.accent
+  }
+
+  br = frame {
+    left: 265px,
+    top: 209px,
+    width: 7px,
+    height: 7px,
+    fill: .white,
+    border: c.ui.accent
+  }
+}

@@ -1,0 +1,266 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/componentes/boton.elyx" as b
+import "diseno/componentes/ventana.elyx" as w
+import "diseno/componentes/tipo.elyx" as kindTile
+import "diseno/bloques/portada.elyx" as h
+import "diseno/bloques/progreso.elyx" as p
+
+// Leyendo el proyecto con el CLI, antes de crear capas.
+export reading = frame : w.compactWindow {
+  left: 100px,
+  top: 100px,
+  overrides: [
+    insert(heroArea, after = .nil),
+    insert(content, after = w.compactWindow.lights)
+  ],
+
+  heroArea = frame : h.hero {
+    left: 0px,
+    top: 0px
+  }
+
+  content = frame {
+    left: 32px,
+    top: 304px,
+    width: 376px,
+    height: 284px,
+    layout: {stack: {direction: .column, justify-content: .space-between}},
+    children: [words, cancel],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 14px}},
+      children: [titleText, track, detail],
+
+      titleText = text : t.title {
+        width: 100%,
+        contents: "Reading Harbor"
+      }
+
+      track = frame : p.bar {
+        width: 100%,
+
+        done {
+          width: 12%
+        }
+      }
+
+      detail = text : t.body {
+        width: 100%,
+        contents: "Reading 4 items from 3 files.\nYour document hasn’t changed yet."
+      }
+    }
+
+    cancel = frame : b.secondary {
+      width: 100%,
+      height: 44px,
+
+      glyph {
+        display: .none
+      }
+
+      label {
+        contents: "Cancel"
+      }
+    }
+  }
+}
+
+// Creando capas, elemento por elemento (RNF-06).
+export importing = frame : w.compactWindow {
+  left: 640px,
+  top: 100px,
+  overrides: [
+    insert(heroArea, after = .nil),
+    insert(content, after = w.compactWindow.lights)
+  ],
+
+  heroArea = frame : p.heroCanvas {
+    left: 0px,
+    top: 0px
+  }
+
+  content = frame {
+    left: 32px,
+    top: 268px,
+    width: 376px,
+    height: 320px,
+    layout: {stack: {direction: .column, justify-content: .space-between}},
+    children: [words, cancel],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 14px}},
+      children: [titleRow, track, steps],
+
+      titleRow = frame {
+        width: 100%,
+        layout: {
+          stack: {
+            justify-content: .space-between,
+            align-items: .center,
+            align-content: .center
+          }
+        },
+        children: [titleText, count],
+
+        titleText = text : t.title {
+          contents: "Importing to Sketch"
+        }
+
+        count = text : t.body {
+          contents: "2 of 4"
+        }
+      }
+
+      track = frame : p.bar {
+        width: 100%
+      }
+
+      steps = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        children: [one, two, three, four],
+
+        one = frame : p.stepDone {
+          width: 100%
+        }
+
+        two = frame : p.stepActive {
+          width: 100%
+        }
+
+        three = frame : p.stepWaiting {
+          width: 100%
+        }
+
+        four = frame : p.stepWaiting {
+          width: 100%,
+
+          nameText {
+            contents: "Live map"
+          }
+
+          @with-variant(kindTile.codeTile)
+          tile {}
+        }
+      }
+    }
+
+    cancel = frame : b.secondary {
+      width: 100%,
+      height: 44px,
+
+      glyph {
+        display: .none
+      }
+
+      label {
+        contents: "Cancel"
+      }
+    }
+  }
+}
+
+// Cancelar o cerrar a mitad de la importación pide confirmación (RF-64).
+export confirmStop = frame : importing {
+  left: 1180px,
+  top: 100px,
+  overrides: [
+    insert(scrim, after = importing.content),
+    insert(dialog, after = scrim)
+  ],
+
+  scrim = frame {
+    left: 0px,
+    top: 0px,
+    width: 440px,
+    height: 620px,
+    fill: c.ui.scrim
+  }
+
+  dialog = frame {
+    left: 32px,
+    top: 204px,
+    width: 376px,
+    layout: {stack: {direction: .column, item-gap: 20px}},
+    fill: c.ui.raised,
+    shadow: {
+      drop-shadow: {
+        color: c.ui.shadow,
+        offset: point(0px, 18px),
+        blur-radius: 44px
+      }
+    },
+    corner-radius: 20px,
+    padding: 24px,
+    children: [words, actions],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [titleText, bodyText],
+
+      titleText = text : t.title {
+        width: 100%,
+        contents: "Stop importing?",
+        font-size: 20
+      }
+
+      bodyText = text : t.body {
+        width: 100%,
+        contents: "Departures is already in your document and will stay. The other 3 items won’t be imported."
+      }
+    }
+
+    actions = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 10px}},
+      children: [stop_, keep],
+
+      stop_ = frame : b.secondary {
+        width: 159px,
+
+        label {
+          fill[0].color: c.status.danger,
+          contents: "Stop"
+        }
+
+        glyph {
+          display: .none
+        }
+      }
+
+      keep = frame : b.primary {
+        width: 159px,
+
+        glyph {
+          display: .none
+        }
+
+        label {
+          contents: "Keep importing"
+        }
+      }
+    }
+  }
+}
+
+@with-context(appearance="dark")
+export readingDark = frame : reading {
+  left: 100px,
+  top: 820px
+}
+
+@with-context(appearance="dark")
+export importingDark = frame : importing {
+  left: 640px,
+  top: 820px
+}
+
+@with-context(appearance="dark")
+export confirmStopDark = frame : confirmStop {
+  left: 1180px,
+  top: 820px
+}
