@@ -1,0 +1,11 @@
+// Paleta de Harbor, el proyecto ficticio de ferris que aparece en las miniaturas. No es parte de la UI del plugin.
+export harbor = tokens {
+  deep: rgb(5.4902%, 23.1373%, 26.2745%),
+  sea: rgb(10.5882%, 47.8431%, 51.3726%),
+  foam: rgb(83.5294%, 92.549%, 91.3726%),
+  sand: rgb(96.4706%, 94.5098%, 90.5882%),
+  coral: rgb(100%, 41.9608%, 29.0196%),
+  paper: .white,
+  ink: rgb(7.0588%, 16.0784%, 17.6471%),
+  muted: rgb(72.549%, 77.6471%, 77.6471%)
+}

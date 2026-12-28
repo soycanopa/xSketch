@@ -1,0 +1,55 @@
+import "diseno/tokens/colores.dark.elyx" as coloresdark
+
+// Superficies, texto y líneas del panel. Valores claros; los oscuros están en colores.dark.elyx.
+@variants(coloresdark.ui)
+export ui = tokens {
+  shell: rgb(94.5098%, 94.5098%, 93.7255%),
+  surface: .white,
+  raised: .white,
+  sunken: rgb(96.0784%, 96.0784%, 95.2941%),
+  control: rgb(92.549%, 92.549%, 91.7647%),
+  control-selected: .white,
+  line: rgb(0%, 0%, 0%, 7.8431%),
+  line-strong: rgb(0%, 0%, 0%, 25.098%),
+  ink: rgb(8.6275%, 8.6275%, 8.2353%),
+  ink-secondary: rgb(36.0784%, 36.0784%, 34.5098%),
+  ink-tertiary: rgb(43.1373%, 43.1373%, 41.1765%),
+  primary: rgb(8.6275%, 8.6275%, 8.2353%),
+  on-primary: .white,
+  accent: rgb(3.9216%, 42.3529%, 100%),
+  accent-soft: rgb(90.1961%, 94.1176%, 100%),
+  on-accent: .white,
+  shadow: rgb(0%, 0%, 0%, 12.1569%),
+  scrim: rgb(0%, 0%, 0%, 34.902%)
+}
+
+// Un color por tipo de elemento de Elyx.
+@variants(coloresdark.kind)
+export kind = tokens {
+  screen: rgb(12.1569%, 43.5294%, 92.1569%),
+  screen-soft: rgb(89.8039%, 93.7255%, 99.6078%),
+  block: rgb(54.1176%, 24.7059%, 81.9608%),
+  block-soft: rgb(95.2941%, 91.3726%, 98.8235%),
+  component: rgb(4.3137%, 47.8431%, 32.549%),
+  component-soft: rgb(87.451%, 95.6863%, 92.1569%),
+  code: rgb(72.1569%, 31.3726%, 3.9216%),
+  code-soft: rgb(99.2157%, 92.549%, 86.6667%)
+}
+
+// Estados de diagnóstico y del resumen.
+@variants(coloresdark.status)
+export status = tokens {
+  success: rgb(4.3137%, 47.8431%, 32.549%),
+  success-soft: rgb(87.451%, 95.6863%, 92.1569%),
+  warning: rgb(60.3922%, 32.1569%, 0%),
+  warning-soft: rgb(100%, 94.1176%, 85.098%),
+  danger: rgb(76.0784%, 16.8627%, 14.902%),
+  danger-soft: rgb(99.2157%, 90.9804%, 90.5882%)
+}
+
+// Marca xSketch: no cambia con la apariencia.
+@variants(coloresdark.brand)
+export brand = tokens {
+  amber: rgb(100%, 71.7647%, 14.902%),
+  amber-ink: rgb(29.0196%, 16.4706%, 0%)
+}

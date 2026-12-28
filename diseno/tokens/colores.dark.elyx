@@ -1,0 +1,46 @@
+import "diseno/tokens/colores.elyx" as colores
+
+@context(appearance="dark")
+file {}
+
+export ui = tokens : colores.ui {
+  shell: rgb(7.451%, 7.451%, 7.451%),
+  surface: rgb(11.3725%, 11.3725%, 10.9804%),
+  raised: rgb(16.4706%, 16.4706%, 16.0784%),
+  sunken: rgb(15.2941%, 15.2941%, 14.902%),
+  control: rgb(21.5686%, 21.5686%, 21.1765%),
+  control-selected: rgb(32.9412%, 32.9412%, 32.1569%),
+  line: rgb(100%, 100%, 100%, 9.0196%),
+  line-strong: rgb(100%, 100%, 100%, 30.1961%),
+  ink: rgb(95.6863%, 95.6863%, 94.902%),
+  ink-secondary: rgb(70.5882%, 70.5882%, 68.6275%),
+  ink-tertiary: rgb(63.9216%, 63.9216%, 61.9608%),
+  primary: rgb(95.6863%, 95.6863%, 94.902%),
+  on-primary: rgb(8.6275%, 8.6275%, 8.2353%),
+  accent: rgb(23.9216%, 54.5098%, 100%),
+  accent-soft: rgb(10.5882%, 18.4314%, 30.1961%),
+  shadow: rgb(0%, 0%, 0%, 50.1961%),
+  scrim: rgb(0%, 0%, 0%, 60%)
+}
+
+export kind = tokens : colores.kind {
+  screen: rgb(49.0196%, 69.0196%, 100%),
+  screen-soft: rgb(10.5882%, 18.4314%, 30.1961%),
+  block: rgb(79.6078%, 61.1765%, 96.0784%),
+  block-soft: rgb(21.5686%, 14.1176%, 27.8431%),
+  component: rgb(37.2549%, 82.7451%, 65.098%),
+  component-soft: rgb(9.0196%, 22.7451%, 17.6471%),
+  code: rgb(100%, 63.9216%, 40%),
+  code-soft: rgb(27.0588%, 16.4706%, 9.0196%)
+}
+
+export status = tokens : colores.status {
+  success: rgb(37.2549%, 82.7451%, 65.098%),
+  success-soft: rgb(9.0196%, 22.7451%, 17.6471%),
+  warning: rgb(100%, 75.6863%, 38.8235%),
+  warning-soft: rgb(25.098%, 18.8235%, 10.1961%),
+  danger: rgb(100%, 54.1176%, 52.1569%),
+  danger-soft: rgb(27.8431%, 12.9412%, 12.549%)
+}
+
+export brand = tokens : colores.brand {}
