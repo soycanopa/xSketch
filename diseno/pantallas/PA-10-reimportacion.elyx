@@ -1,0 +1,153 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/componentes/boton.elyx" as b
+import "diseno/componentes/tipo.elyx" as kindTile
+import "diseno/bloques/catalogo.elyx" as cat
+
+// Parte de la selección ya está en el documento (RF-61, RF-62). Solo ofrece copiar o cancelar mientras D-08 siga pendiente.
+export reimport = frame : cat.catalogWindow {
+  left: 100px,
+  top: 100px,
+  overrides: [
+    insert(scrim, after = cat.catalogWindow.panel),
+    insert(dialog, after = scrim)
+  ],
+
+  scrim = frame {
+    left: 0px,
+    top: 0px,
+    width: 960px,
+    height: 680px,
+    fill: c.ui.scrim
+  }
+
+  dialog = frame {
+    left: 270px,
+    top: 164px,
+    width: 420px,
+    layout: {stack: {direction: .column, item-gap: 18px}},
+    fill: c.ui.raised,
+    shadow: {
+      drop-shadow: {
+        color: c.ui.shadow,
+        offset: point(0px, 18px),
+        blur-radius: 44px
+      }
+    },
+    corner-radius: 20px,
+    padding: 24px,
+    children: [words, items, actions],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 8px}},
+      children: [titleText, bodyText],
+
+      titleText = text : t.title {
+        width: 100%,
+        contents: "2 of 4 items are already here",
+        font-size: 20
+      }
+
+      bodyText = text : t.body {
+        width: 100%,
+        contents: "Importing again adds new copies. The layers already in this document won’t change."
+      }
+    }
+
+    items = frame {
+      width: 100%,
+      layout: {stack: {direction: .column}},
+      border: c.ui.line,
+      corner-radius: 14px,
+      padding: [6px, 14px],
+      children: [one, two],
+
+      one = frame {
+        width: 100%,
+        height: 52px,
+        layout: {
+          stack: {align-items: .center, item-gap: 12px, align-content: .center}
+        },
+        children: [tile, texts],
+
+        tile = frame : kindTile.screenTile {}
+
+        texts = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: [nameText, meta],
+
+          nameText = text : t.strong {
+            contents: "Departures"
+          }
+
+          meta = text : t.caption {
+            contents: "On page Harbor · travel.elyx · Light"
+          }
+        }
+      }
+
+      two = frame {
+        width: 100%,
+        height: 52px,
+        layout: {
+          stack: {align-items: .center, item-gap: 12px, align-content: .center}
+        },
+        children: [tile, texts],
+
+        tile = frame : kindTile.screenTile {}
+
+        texts = frame {
+          width: 100%,
+          layout: {stack: {direction: .column, item-gap: 2px}},
+          children: [nameText, meta],
+
+          nameText = text : t.strong {
+            contents: "Ticket"
+          }
+
+          meta = text : t.caption {
+            contents: "On page Harbor · travel.elyx · Light"
+          }
+        }
+      }
+    }
+
+    actions = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 10px}},
+      children: [cancel, copyAll],
+
+      cancel = frame : b.secondary {
+        width: 181px,
+
+        glyph {
+          display: .none
+        }
+
+        label {
+          contents: "Cancel"
+        }
+      }
+
+      copyAll = frame : b.primary {
+        width: 181px,
+
+        glyph {
+          display: .none
+        }
+
+        label {
+          contents: "Import anyway"
+        }
+      }
+    }
+  }
+}
+
+@with-context(appearance="dark")
+export reimportDark = frame : reimport {
+  left: 1200px,
+  top: 100px
+}
