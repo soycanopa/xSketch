@@ -1,0 +1,219 @@
+import "diseno/componentes/aviso.elyx" as n
+import "diseno/bloques/diagnostico.elyx" as d
+import "diseno/recursos/iconos/recargar.svg" as retryIcon
+
+// La carpeta elegida no tiene elyx.json (RF-02).
+export noProject = frame : d.folderIssue {
+  left: 100px,
+  top: 100px,
+
+  content {
+    actions {
+      other {
+        display: .none
+      }
+    }
+  }
+}
+
+// elyx.json con errores (RF-06).
+export configError = frame : d.folderIssue {
+  left: 640px,
+  top: 100px,
+
+  content {
+    actions {
+      main {
+        glyph {
+          contents: retryIcon
+        }
+
+        label {
+          contents: "Try again"
+        }
+      }
+
+      other {
+        label {
+          contents: "Choose another folder…"
+        }
+      }
+    }
+
+    words {
+      overrides: [insert(detail, after = d.folderIssue.content.words.bodyText)],
+
+      bodyText {
+        contents: "Fix it in your project, then try again."
+      }
+
+      titleText {
+        contents: "elyx.json has an error"
+      }
+    }
+  }
+
+  detail = frame : n.notice {
+    width: 100%,
+
+    texts {
+      detail {
+        contents: "Expected a comma after \"include\"."
+      }
+
+      titleText {
+        contents: "elyx.json, line 7"
+      }
+    }
+
+    @with-variant(n.errorBadge)
+    badge {}
+  }
+}
+
+// Errores de diseño que no impiden leer el proyecto (RF-05).
+export projectWarnings = frame : d.folderIssue {
+  left: 1180px,
+  top: 100px,
+
+  content {
+    actions {
+      main {
+        glyph {
+          display: .none
+        }
+
+        label {
+          contents: "Continue"
+        }
+      }
+
+      other {
+        label {
+          contents: "Choose another folder…"
+        }
+      }
+    }
+
+    words {
+      overrides: [insert(detail, after = d.folderIssue.content.words.bodyText)],
+
+      bodyText {
+        contents: "You can import now. The layers affected may look different in Sketch."
+      }
+
+      titleText {
+        contents: "Harbor has 2 problems"
+      }
+    }
+  }
+
+  detail = frame : n.notice {
+    width: 100%,
+
+    texts {
+      detail {
+        contents: "screens/travel.elyx: missing asset ferry.png\ncomponents/seat.elyx: unknown font Inter"
+      }
+
+      titleText {
+        contents: "Found by elyx diagnostics"
+      }
+    }
+  }
+}
+
+// No se encontró el CLI (RF-04, RF-05).
+export cliMissing = frame : d.cliIssue {
+  left: 100px,
+  top: 820px
+}
+
+// El CLI está, pero no ejecuta.
+export cliFails = frame : d.cliIssue {
+  left: 640px,
+  top: 820px,
+
+  heroArea {
+    terminal {
+      answer {
+        contents: "/usr/local/bin/elyx\nexited with code 126: permission denied"
+      }
+    }
+  }
+
+  content {
+    words {
+      titleText {
+        contents: "The Elyx CLI didn’t start"
+      }
+
+      bodyText {
+        contents: "It’s installed but this Mac won’t run it. Reinstalling usually fixes it."
+      }
+    }
+  }
+}
+
+// Versión anterior a la mínima. El número mínimo depende de D-15.
+export cliOutdated = frame : d.cliIssue {
+  left: 1180px,
+  top: 820px,
+
+  heroArea {
+    terminal {
+      answer {
+        fill[0].color: rgb(100%, 75.6863%, 38.8235%),
+        contents: "0.9.2"
+      }
+    }
+  }
+
+  content {
+    words {
+      bodyText {
+        contents: "You have 0.9.2 and xSketch needs 1.0 or later. Run this in Terminal to update it."
+      }
+
+      titleText {
+        contents: "Update the Elyx CLI"
+      }
+    }
+  }
+}
+
+@with-context(appearance="dark")
+export noProjectDark = frame : noProject {
+  left: 100px,
+  top: 1540px
+}
+
+@with-context(appearance="dark")
+export configErrorDark = frame : configError {
+  left: 640px,
+  top: 1540px
+}
+
+@with-context(appearance="dark")
+export projectWarningsDark = frame : projectWarnings {
+  left: 1180px,
+  top: 1540px
+}
+
+@with-context(appearance="dark")
+export cliMissingDark = frame : cliMissing {
+  left: 100px,
+  top: 2260px
+}
+
+@with-context(appearance="dark")
+export cliFailsDark = frame : cliFails {
+  left: 640px,
+  top: 2260px
+}
+
+@with-context(appearance="dark")
+export cliOutdatedDark = frame : cliOutdated {
+  left: 1180px,
+  top: 2260px
+}

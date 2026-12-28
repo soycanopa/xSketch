@@ -1,0 +1,131 @@
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/componentes/boton.elyx" as b
+import "diseno/componentes/ventana.elyx" as w
+import "diseno/componentes/aviso.elyx" as n
+import "diseno/bloques/portada.elyx" as h
+
+// Plantilla de los estados que impiden continuar: qué pasó, detalle y salida (PA-04). El detalle va dentro de words.
+export folderIssue = frame : w.compactWindow {
+  left: 40px,
+  top: 40px,
+  overrides: [
+    insert(heroArea, after = .nil),
+    insert(content, after = w.compactWindow.lights)
+  ],
+
+  heroArea = frame : h.heroEmpty {
+    left: 0px,
+    top: 0px
+  }
+
+  content = frame {
+    left: 32px,
+    top: 256px,
+    width: 376px,
+    height: 332px,
+    layout: {stack: {direction: .column, justify-content: .space-between}},
+    children: [words, actions],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [titleText, bodyText],
+
+      titleText = text : t.title {
+        width: 100%,
+        contents: "This isn’t an Elyx project"
+      }
+
+      bodyText = text : t.body {
+        width: 100%,
+        contents: "There’s no elyx.json in this folder or inside it. Choose the folder that holds your .elyx files."
+      }
+    }
+
+    actions = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: [main, other],
+
+      main = frame : b.primary {
+        width: 100%,
+        height: 44px
+      }
+
+      other = frame : b.secondary {
+        width: 100%,
+        height: 44px,
+
+        glyph {
+          display: .none
+        }
+
+        label {
+          contents: "Try again"
+        }
+      }
+    }
+  }
+}
+
+export cliIssue = frame : w.compactWindow {
+  left: 580px,
+  top: 40px,
+  overrides: [
+    insert(heroArea, after = .nil),
+    insert(content, after = w.compactWindow.lights)
+  ],
+
+  heroArea = frame : h.heroTerminal {
+    left: 0px,
+    top: 0px
+  }
+
+  content = frame {
+    left: 32px,
+    top: 256px,
+    width: 376px,
+    height: 332px,
+    layout: {stack: {direction: .column, justify-content: .space-between}},
+    children: [words, actions],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [titleText, bodyText, fix],
+
+      titleText = text : t.title {
+        width: 100%,
+        contents: "Install the Elyx CLI"
+      }
+
+      bodyText = text : t.body {
+        width: 100%,
+        contents: "xSketch reads your designs with it, on this Mac. Run this in Terminal, or install it from the Elyx app."
+      }
+
+      fix = frame : n.command {
+        width: 100%
+      }
+    }
+
+    actions = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: main,
+
+      main = frame : b.primary {
+        width: 100%,
+        height: 44px,
+
+        glyph {
+          display: .none
+        }
+
+        label {
+          contents: "Check again"
+        }
+      }
+    }
+  }
+}
