@@ -1,0 +1,23 @@
+import "diseno/bloques/catalogo.elyx" as cat
+import "diseno/bloques/opciones.elyx" as opt
+
+// Opciones abiertas sobre el catálogo (RF-14, RF-16, RF-17).
+export optionsOpen = frame : cat.catalogWindow {
+  left: 100px,
+  top: 100px,
+
+  panel {
+    overrides: [insert(popover, after = cat.catalogWindow.panel.dockBar)]
+  }
+
+  popover = frame : opt.optionsPanel {
+    left: 20px,
+    bottom: 84px
+  }
+}
+
+@with-context(appearance="dark")
+export optionsOpenDark = frame : optionsOpen {
+  left: 1200px,
+  top: 100px
+}

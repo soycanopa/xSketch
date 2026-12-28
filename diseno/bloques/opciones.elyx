@@ -1,0 +1,193 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/componentes/casilla.elyx" as k
+import "diseno/componentes/segmentos.elyx" as sg
+
+@variants(choiceOff)
+export choice = frame {
+  left: 460px,
+  top: 40px,
+  width: 332px,
+  layout: {stack: {item-gap: 10px}},
+  padding: [6px, 0px],
+  children: [dot, texts],
+
+  dot = frame : k.radio {}
+
+  texts = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 2px}},
+    children: [nameText, detail],
+
+    nameText = text : t.strong {
+      contents: "New page"
+    }
+
+    detail = text : t.caption {
+      width: 100%,
+      contents: "Creates a page called Harbor"
+    }
+  }
+}
+
+export choiceOff = frame : choice {
+  left: 460px,
+  top: 110px,
+
+  @with-variant(k.radioOff)
+  dot {}
+}
+
+// Contexto, destino y modo (RF-14, RF-16, RF-17). Se abre desde la barra de importar.
+export optionsPanel = frame {
+  left: 40px,
+  top: 40px,
+  width: 372px,
+  layout: {stack: {direction: .column, item-gap: 18px}},
+  fill: c.ui.raised,
+  border: c.ui.line,
+  shadow: {
+    drop-shadow: {
+      color: c.ui.shadow,
+      offset: point(0px, 12px),
+      blur-radius: 36px
+    }
+  },
+  corner-radius: 20px,
+  padding: 20px,
+  children: [contexts, destination, mode],
+
+  contexts = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 8px}},
+    children: [appearance, language],
+
+    appearance = frame {
+      width: 100%,
+      layout: {
+        stack: {
+          justify-content: .space-between,
+          align-items: .center,
+          align-content: .center
+        }
+      },
+      children: [label, control],
+
+      label = text : t.strong {
+        contents: "Appearance"
+      }
+
+      control = frame : sg.segments {}
+    }
+
+    language = frame {
+      width: 100%,
+      layout: {
+        stack: {
+          justify-content: .space-between,
+          align-items: .center,
+          align-content: .center
+        }
+      },
+      children: [label, control],
+
+      label = text : t.strong {
+        contents: "Language"
+      }
+
+      control = frame : sg.segments {
+        first {
+          label {
+            contents: "English"
+          }
+        }
+
+        second {
+          label {
+            contents: "Norwegian"
+          }
+        }
+      }
+    }
+  }
+
+  destination = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 2px}},
+    children: [label, newPage, currentPage, perFile],
+
+    label = text : t.captionStrong {
+      contents: "Import to"
+    }
+
+    newPage = frame : choice {
+      width: 100%
+    }
+
+    currentPage = frame : choiceOff {
+      width: 100%,
+
+      texts {
+        nameText {
+          contents: "Current page"
+        }
+
+        detail {
+          contents: "Placed beside what’s already there"
+        }
+      }
+    }
+
+    perFile = frame : choiceOff {
+      width: 100%,
+
+      texts {
+        nameText {
+          contents: "One page per file"
+        }
+
+        detail {
+          contents: "3 pages for this selection"
+        }
+      }
+    }
+  }
+
+  mode = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 2px}},
+    children: [label, linked, plain],
+
+    label = text : t.captionStrong {
+      contents: "Elyx components become"
+    }
+
+    linked = frame : choice {
+      width: 100%,
+
+      texts {
+        nameText {
+          contents: "Linked components"
+        }
+
+        detail {
+          contents: "Sketch components with variants and overrides"
+        }
+      }
+    }
+
+    plain = frame : choiceOff {
+      width: 100%,
+
+      texts {
+        nameText {
+          contents: "Plain layers"
+        }
+
+        detail {
+          contents: "Editable copies with no component behind them"
+        }
+      }
+    }
+  }
+}
