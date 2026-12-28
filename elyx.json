@@ -1,0 +1,15 @@
+{
+  "assets": {
+    "include": [
+      "diseno/recursos"
+    ]
+  },
+  "fonts": {
+    "include": [
+      "diseno/fuentes"
+    ]
+  },
+  "git": {
+    "flow": "relaxed"
+  }
+}
