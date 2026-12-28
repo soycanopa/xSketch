@@ -1,0 +1,221 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/tokens/medidas.elyx" as m
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/componentes/casilla.elyx" as k
+import "diseno/componentes/tipo.elyx" as kindTile
+import "diseno/recursos/iconos/todo.svg" as allIcon
+import "diseno/componentes/carpeta.elyx" as folders
+import "diseno/recursos/iconos/chevron-abajo.svg" as chevronDown
+import "diseno/recursos/iconos/chevron-derecha.svg" as chevronRight
+import "diseno/recursos/iconos/archivo.svg" as fileIcon
+
+// Elemento del catálogo en vista de lista.
+@variants(itemRowSelected)
+export itemRow = frame {
+  left: 40px,
+  top: 40px,
+  width: 684px,
+  height: 44px,
+  layout: {
+    stack: {align-items: .center, item-gap: 12px, align-content: .center}
+  },
+  corner-radius: m.radius.m,
+  padding: [0px, 12px],
+  children: [check, tile, nameText, spacer, kindText, sizeText],
+
+  check = frame : k.off {}
+
+  tile = frame : kindTile.screenTile {}
+
+  nameText = text : t.strong {
+    contents: "Departures"
+  }
+
+  spacer = frame {
+    width: 100%,
+    height: 1px
+  }
+
+  kindText = text : t.caption {
+    width: 110px,
+    contents: "Screen"
+  }
+
+  sizeText = text : t.caption {
+    width: 70px,
+    contents: "390 × 844"
+  }
+}
+
+export itemRowSelected = frame : itemRow {
+  left: 40px,
+  top: 110px,
+  fill[0].color: c.ui.accent-soft,
+
+  @with-variant(k.checkbox)
+  check {}
+}
+
+// Encabezado de un archivo .elyx, con su casilla (RF-13).
+export fileHeader = frame {
+  left: 40px,
+  top: 180px,
+  width: 684px,
+  height: 36px,
+  layout: {
+    stack: {align-items: .center, item-gap: 10px, align-content: .center}
+  },
+  children: [check, nameText, count, spacer, chevron],
+
+  check = frame : k.off {}
+
+  nameText = text : t.heading {
+    contents: "screens/travel.elyx"
+  }
+
+  count = text : t.caption {
+    contents: "4 items"
+  }
+
+  spacer = frame {
+    width: 100%,
+    height: 1px
+  }
+
+  chevron = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.ui.ink-tertiary,
+    contents: chevronDown
+  }
+}
+
+// Filtro por tipo en la barra lateral (RF-12).
+@variants(navItemActive)
+export navItem = frame {
+  left: 40px,
+  top: 250px,
+  width: 204px,
+  height: 34px,
+  layout: {
+    stack: {align-items: .center, item-gap: 10px, align-content: .center}
+  },
+  corner-radius: m.radius.m,
+  padding: [0px, 10px],
+  children: [glyph, label, spacer, count],
+
+  glyph = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.ui.ink-secondary,
+    contents: allIcon
+  }
+
+  label = text : t.strong {
+    contents: "Screens",
+    fill[0].color: c.ui.ink-secondary
+  }
+
+  spacer = frame {
+    width: 100%,
+    height: 1px
+  }
+
+  count = text : t.caption {
+    contents: "12"
+  }
+}
+
+export navItemActive = frame : navItem {
+  left: 300px,
+  top: 250px,
+  fill[0].color: c.ui.control-selected,
+  shadow[0].drop-shadow.blur-radius: 3px,
+  shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 10.1961%),
+  shadow[0].drop-shadow.offset: [0px, 1px],
+
+  count {
+    fill[0].color: c.ui.ink-secondary
+  }
+
+  label {
+    fill[0].color: c.ui.ink
+  }
+
+  glyph {
+    fill[0].color: c.ui.ink
+  }
+}
+
+// Archivo o carpeta del proyecto en la barra lateral.
+export treeItem = frame {
+  left: 40px,
+  top: 320px,
+  width: 204px,
+  height: 28px,
+  layout: {stack: {align-items: .center, item-gap: 8px, align-content: .center}},
+  corner-radius: m.radius.s,
+  padding: [0px, 10px],
+  children: [glyph, label, spacer, count],
+
+  glyph = asset {
+    width: 14px,
+    height: 14px,
+    fill: c.ui.ink-tertiary,
+    contents: fileIcon
+  }
+
+  label = text : t.body {
+    contents: "travel.elyx",
+    font-size: 12
+  }
+
+  spacer = frame {
+    width: 100%,
+    height: 1px
+  }
+
+  count = text : t.captionStrong {
+    contents: "3",
+    fill[0].color: c.ui.accent
+  }
+}
+
+// Proyecto encontrado dentro de un monorepo, o carpeta reciente.
+export projectRow = frame {
+  left: 40px,
+  top: 380px,
+  width: 376px,
+  height: 68px,
+  layout: {
+    stack: {align-items: .center, item-gap: 14px, align-content: .center}
+  },
+  fill: c.ui.surface,
+  border: c.ui.line,
+  corner-radius: m.radius.l,
+  padding: [0px, 14px],
+  children: [glyph, texts, chevron],
+
+  glyph = frame : folders.folderSmall {}
+
+  texts = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 3px}},
+    children: [nameText, pathText],
+
+    nameText = text : t.strong {
+      contents: "Harbor"
+    }
+
+    pathText = text : t.caption {
+      contents: "apps/harbor"
+    }
+  }
+
+  chevron = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.ui.ink-tertiary,
+    contents: chevronRight
+  }
+}

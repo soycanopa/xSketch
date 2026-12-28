@@ -1,0 +1,88 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/tokens/medidas.elyx" as m
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/componentes/casilla.elyx" as k
+import "diseno/componentes/tipo.elyx" as kindTile
+
+// Elemento del catálogo con miniatura (RF-11, RF-13, RF-15). El área preview recibe la miniatura.
+@variants(cardSelected)
+export card = frame {
+  left: 40px,
+  top: 40px,
+  width: 217px,
+  height: 184px,
+  children: [preview, check, tile, nameText, meta],
+
+  preview = frame {
+    left: 0px,
+    top: 0px,
+    width: 100%,
+    height: 136px,
+    fill: c.ui.sunken,
+    border: c.ui.line,
+    corner-radius: m.radius.l,
+    overflow: .clip
+  }
+
+  check = frame : k.off {
+    left: 10px,
+    top: 10px
+  }
+
+  tile = frame : kindTile.screenTile {
+    left: 2px,
+    top: 148px
+  }
+
+  nameText = text : t.strong {
+    left: 36px,
+    top: 145px,
+    contents: "Departures"
+  }
+
+  meta = text : t.caption {
+    left: 36px,
+    top: 163px,
+    contents: "Screen · 390 × 844"
+  }
+}
+
+export cardSelected = frame : card {
+  left: 300px,
+  top: 40px,
+
+  @with-variant(k.checkbox)
+  check {}
+
+  preview {
+    fill[0].color: c.ui.accent-soft,
+    border[0].color: c.ui.accent,
+    border[0].width: 2px
+  }
+}
+
+// Miniatura que no se pudo renderizar: se avisa y se puede importar igual.
+export previewFailed = frame {
+  left: 560px,
+  top: 40px,
+  width: 217px,
+  height: 136px,
+  layout: {
+    stack: {
+      direction: .column,
+      justify-content: .center,
+      align-items: .center,
+      item-gap: 4px,
+      align-content: .center
+    }
+  },
+  children: [line, hint],
+
+  line = text : t.captionStrong {
+    contents: "No preview"
+  }
+
+  hint = text : t.caption {
+    contents: "You can still import it"
+  }
+}

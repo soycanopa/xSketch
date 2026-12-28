@@ -1,0 +1,59 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/recursos/iconos/pantalla.svg" as screenIcon
+import "diseno/recursos/iconos/bloque.svg" as blockIcon
+import "diseno/recursos/iconos/componente.svg" as componentIcon
+import "diseno/recursos/iconos/codigo.svg" as codeIcon
+
+// Marca del tipo de elemento de Elyx. Color e ícono juntos, para no depender solo del color.
+@variants(blockTile, componentTile, codeTile)
+export screenTile = frame {
+  left: 40px,
+  top: 40px,
+  width: 24px,
+  height: 24px,
+  fill: c.kind.screen-soft,
+  corner-radius: 7px,
+  children: glyph,
+
+  glyph = asset {
+    left: 5px,
+    top: 5px,
+    width: 14px,
+    height: 14px,
+    fill: c.kind.screen,
+    contents: screenIcon
+  }
+}
+
+export blockTile = frame : screenTile {
+  left: 124px,
+  top: 40px,
+  fill[0].color: c.kind.block-soft,
+
+  glyph {
+    fill[0].color: c.kind.block,
+    contents: blockIcon
+  }
+}
+
+export componentTile = frame : screenTile {
+  left: 208px,
+  top: 40px,
+  fill[0].color: c.kind.component-soft,
+
+  glyph {
+    fill[0].color: c.kind.component,
+    contents: componentIcon
+  }
+}
+
+export codeTile = frame : screenTile {
+  left: 312px,
+  top: 40px,
+  fill[0].color: c.kind.code-soft,
+
+  glyph {
+    fill[0].color: c.kind.code,
+    contents: codeIcon
+  }
+}

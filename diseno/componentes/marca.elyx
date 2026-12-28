@@ -1,0 +1,53 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/recursos/ilustraciones/marca.svg" as markSvg
+
+// Propuesta de ícono del plugin (D-10): dos trazos que se cruzan, como el paso de Elyx a Sketch.
+export appIcon = frame {
+  left: 40px,
+  top: 40px,
+  width: 96px,
+  height: 96px,
+  fill: c.brand.amber,
+  corner-radius: 22px,
+  corner-smoothing: 0.6,
+  children: mark,
+
+  mark = asset {
+    left: 21px,
+    top: 21px,
+    width: 54px,
+    height: 54px,
+    fill: c.brand.amber-ink,
+    contents: markSvg
+  }
+}
+
+export appIconSmall = frame {
+  left: 190px,
+  top: 40px,
+  width: 28px,
+  height: 28px,
+  fill: c.brand.amber,
+  corner-radius: 8px,
+  corner-smoothing: 0.6,
+  children: mark,
+
+  mark = asset {
+    left: 6px,
+    top: 6px,
+    width: 16px,
+    height: 16px,
+    fill: c.brand.amber-ink,
+    contents: markSvg
+  }
+}
+
+// Versión de una tinta para el menú Plugins.
+export menuIcon = asset {
+  left: 270px,
+  top: 40px,
+  width: 16px,
+  height: 16px,
+  fill: c.ui.ink,
+  contents: markSvg
+}

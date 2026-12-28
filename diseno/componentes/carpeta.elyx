@@ -1,0 +1,184 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/recursos/ilustraciones/marca.svg" as markSvg
+import "diseno/componentes/miniatura.elyx" as mini
+import "diseno/recursos/ilustraciones/carpeta-atras.svg" as folderBack
+import "diseno/recursos/ilustraciones/carpeta-frente.svg" as folderFront
+
+@variants(folderEmpty, folderGlass)
+export folder = frame {
+  left: 40px,
+  top: 60px,
+  width: 200px,
+  height: 180px,
+  children: [back, shotLeft, shotRight, shotCenter, front, mark],
+
+  back = asset {
+    left: 0px,
+    top: 30px,
+    width: 200px,
+    height: 150px,
+    contents: folderBack
+  }
+
+  shotLeft = frame : mini.departures {
+    left: 8px,
+    top: 20px,
+    height: 110px,
+    transform: [0.9848, 0.1736, 0, -0.1736, 0.9848, 0],
+    shadow[0].drop-shadow.blur-radius: 8px,
+    shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 20%),
+    shadow[0].drop-shadow.offset: [0px, 3px]
+  }
+
+  shotRight = frame : mini.wallet {
+    left: 97px,
+    top: 20px,
+    height: 110px,
+    transform: [0.9848, -0.1736, 0, 0.1736, 0.9848, 0],
+    shadow[0].drop-shadow.blur-radius: 8px,
+    shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 20%),
+    shadow[0].drop-shadow.offset: [0px, 3px]
+  }
+
+  shotCenter = frame : mini.ticket {
+    left: 52px,
+    top: 0px,
+    height: 120px,
+    shadow[0].drop-shadow.blur-radius: 8px,
+    shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 20%),
+    shadow[0].drop-shadow.offset: [0px, 3px]
+  }
+
+  front = asset {
+    left: 0px,
+    top: 72px,
+    width: 200px,
+    height: 112px,
+    contents: folderFront
+  }
+
+  mark = asset {
+    left: 84px,
+    top: 112px,
+    width: 32px,
+    height: 32px,
+    fill: c.brand.amber-ink,
+    contents: markSvg
+  }
+}
+
+// Carpeta sin diseños, para los estados sin proyecto.
+export folderEmpty = frame : folder {
+  left: 300px,
+  top: 60px,
+
+  shotLeft {
+    display: .none
+  }
+
+  shotRight {
+    display: .none
+  }
+
+  shotCenter {
+    display: .none
+  }
+}
+
+export folderSmall = frame {
+  left: 560px,
+  top: 60px,
+  width: 40px,
+  height: 34px,
+  children: [back, front],
+
+  back = asset {
+    left: 0px,
+    top: 2px,
+    width: 40px,
+    height: 30px,
+    contents: folderBack
+  }
+
+  front = asset {
+    left: 0px,
+    top: 10px,
+    width: 40px,
+    height: 22.4px,
+    contents: folderFront
+  }
+}
+
+// Carpeta con el frente de vidrio: las pantallas se ven difuminadas a través de él.
+export folderGlass = frame : folder {
+  left: 40px,
+  top: 320px,
+  overrides: [insert(glassFront, after = folder.front)],
+
+  mark {
+    top: 122px
+  }
+
+  back {
+    top: 34px
+  }
+
+  shotCenter {
+    height: 150px
+  }
+
+  shotRight {
+    height: 142px
+  }
+
+  shotLeft {
+    height: 142px
+  }
+
+  front {
+    display: .none
+  }
+
+  glassFront = frame {
+    left: 0px,
+    top: 72px,
+    width: 200px,
+    height: 112px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(100%, 89.0196%, 62.7451%, 50.1961%)),
+          stop(100%, rgb(100%, 71.7647%, 14.902%, 65.098%))
+        ]
+      }
+    },
+    border: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [
+          stop(0%, rgb(100%, 100%, 100%, 80%)),
+          stop(100%, rgb(100%, 100%, 100%, 20%))
+        ]
+      }
+    },
+    shadow: {
+      drop-shadow: {
+        color: rgb(47.8431%, 27.0588%, 0%, 20%),
+        offset: point(0px, -2px),
+        blur-radius: 8px
+      }
+    },
+    filter: {
+      type: .glass,
+      radius: 13px,
+      depth: 0.15,
+      refraction: 0.25,
+      dispersion: 0,
+      light-angle: -30deg,
+      light-intensity: 0.6
+    },
+    corner-radius: [18px, 18px, 20px, 20px],
+    overflow: .clip
+  }
+}

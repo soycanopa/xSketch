@@ -1,0 +1,613 @@
+import "diseno/tokens/muestra.elyx" as s
+
+// Miniaturas de ejemplo. En el plugin son el PNG de elyx render --max-size 320.
+export signIn = frame {
+  left: 40px,
+  top: 40px,
+  width: 96px,
+  height: 150px,
+  fill: s.harbor.foam,
+  corner-radius: 9px,
+  overflow: .clip,
+  children: [sun, water, waterFront, titleText, cta],
+
+  sun = shape {
+    left: 28px,
+    top: 22px,
+    width: 40px,
+    height: 40px,
+    fill: s.harbor.coral,
+    type: .ellipse
+  }
+
+  water = shape {
+    left: -30px,
+    top: 48px,
+    width: 150px,
+    height: 60px,
+    fill: s.harbor.sea,
+    type: .ellipse
+  }
+
+  waterFront = frame {
+    left: 0px,
+    top: 68px,
+    width: 96px,
+    height: 82px,
+    fill: s.harbor.deep
+  }
+
+  titleText = text {
+    left: 10px,
+    top: 78px,
+    fill: s.harbor.paper,
+    contents: "Next boat,\non time.",
+    font-size: 11,
+    font-family: "SF Pro Display",
+    font-style: "Bold"
+  }
+
+  cta = frame {
+    left: 10px,
+    top: 116px,
+    width: 76px,
+    height: 18px,
+    fill: s.harbor.coral,
+    corner-radius: 9px
+  }
+}
+
+export departures = frame {
+  left: 176px,
+  top: 40px,
+  width: 96px,
+  height: 150px,
+  fill: s.harbor.sand,
+  corner-radius: 9px,
+  overflow: .clip,
+  children: [head, rowA, rowB, rowC, rowD],
+
+  head = frame {
+    left: 0px,
+    top: 0px,
+    width: 96px,
+    height: 38px,
+    fill: s.harbor.deep,
+    children: headText,
+
+    headText = text {
+      left: 9px,
+      top: 17px,
+      fill: s.harbor.paper,
+      contents: "Departures",
+      font-size: 11,
+      font-family: "SF Pro Display",
+      font-style: "Bold"
+    }
+  }
+
+  rowA = frame {
+    left: 7px,
+    top: 45px,
+    width: 82px,
+    height: 24px,
+    fill: s.harbor.paper,
+    corner-radius: 5px,
+    children: [hour, place, pill],
+
+    hour = text {
+      left: 6px,
+      top: 6px,
+      fill: s.harbor.ink,
+      contents: "08:15",
+      font-size: 8,
+      font-family: "SF Pro Text",
+      font-style: "Bold"
+    }
+
+    place = frame {
+      left: 34px,
+      top: 10px,
+      width: 24px,
+      height: 4px,
+      fill: s.harbor.muted,
+      corner-radius: 2px
+    }
+
+    pill = frame {
+      left: 64px,
+      top: 8px,
+      width: 12px,
+      height: 8px,
+      fill: s.harbor.coral,
+      corner-radius: 4px
+    }
+  }
+
+  rowB = frame : rowA {
+    left: 7px,
+    top: 72px,
+
+    pill {
+      fill[0].color: s.harbor.sea
+    }
+
+    place {
+      width: 18px
+    }
+
+    hour {
+      contents: "09:40"
+    }
+  }
+
+  rowC = frame : rowA {
+    left: 7px,
+    top: 99px,
+
+    pill {
+      fill[0].color: s.harbor.sea
+    }
+
+    hour {
+      contents: "11:05"
+    }
+  }
+
+  rowD = frame : rowA {
+    left: 7px,
+    top: 126px,
+
+    pill {
+      fill[0].color: s.harbor.sea
+    }
+
+    place {
+      width: 20px
+    }
+
+    hour {
+      contents: "12:30"
+    }
+  }
+}
+
+export ticket = frame {
+  left: 312px,
+  top: 40px,
+  width: 96px,
+  height: 150px,
+  fill: s.harbor.sea,
+  corner-radius: 9px,
+  overflow: .clip,
+  children: [pass, notchLeft, notchRight],
+
+  pass = frame {
+    left: 10px,
+    top: 18px,
+    width: 76px,
+    height: 118px,
+    fill: s.harbor.paper,
+    corner-radius: 8px,
+    children: [fromText, toText, bar, code],
+
+    fromText = text {
+      left: 9px,
+      top: 9px,
+      fill: s.harbor.ink,
+      contents: "NOR",
+      font-size: 13,
+      font-family: "SF Pro Display",
+      font-style: "Bold"
+    }
+
+    toText = text {
+      left: 41px,
+      top: 9px,
+      fill: s.harbor.coral,
+      contents: "VIK",
+      font-size: 13,
+      font-family: "SF Pro Display",
+      font-style: "Bold"
+    }
+
+    bar = frame {
+      left: 9px,
+      top: 31px,
+      width: 58px,
+      height: 4px,
+      fill: s.harbor.muted,
+      corner-radius: 2px
+    }
+
+    code = frame {
+      left: 18px,
+      top: 62px,
+      width: 40px,
+      height: 40px,
+      layout: {stack: {item-gap: 6px, wrap: .true, line-gap: 6px}},
+      fill: s.harbor.ink,
+      corner-radius: 4px,
+      padding: 6px,
+      children: [q1, q2, q3, q4],
+
+      q1 = frame {
+        width: 11px,
+        height: 11px,
+        fill: s.harbor.paper,
+        corner-radius: 2px
+      }
+
+      q2 = frame {
+        width: 11px,
+        height: 11px,
+        fill: s.harbor.paper,
+        corner-radius: 2px
+      }
+
+      q3 = frame {
+        width: 11px,
+        height: 11px,
+        fill: s.harbor.paper,
+        corner-radius: 2px
+      }
+
+      q4 = frame {
+        width: 11px,
+        height: 11px,
+        fill: s.harbor.coral,
+        corner-radius: 6px
+      }
+    }
+  }
+
+  notchLeft = shape {
+    left: 5px,
+    top: 62px,
+    width: 10px,
+    height: 10px,
+    fill: s.harbor.sea,
+    type: .ellipse
+  }
+
+  notchRight = shape {
+    left: 81px,
+    top: 62px,
+    width: 10px,
+    height: 10px,
+    fill: s.harbor.sea,
+    type: .ellipse
+  }
+}
+
+export wallet = frame {
+  left: 448px,
+  top: 40px,
+  width: 96px,
+  height: 150px,
+  fill: s.harbor.paper,
+  corner-radius: 9px,
+  overflow: .clip,
+  children: [walletTitle, cardBack, cardFront, amount, lineA, lineB, lineC],
+
+  walletTitle = text {
+    left: 9px,
+    top: 12px,
+    fill: s.harbor.ink,
+    contents: "Wallet",
+    font-size: 11,
+    font-family: "SF Pro Display",
+    font-style: "Bold"
+  }
+
+  cardBack = frame {
+    left: 13px,
+    top: 31px,
+    width: 70px,
+    height: 40px,
+    fill: s.harbor.coral,
+    corner-radius: 6px
+  }
+
+  cardFront = frame {
+    left: 9px,
+    top: 39px,
+    width: 78px,
+    height: 46px,
+    fill: s.harbor.deep,
+    corner-radius: 6px
+  }
+
+  amount = text {
+    left: 16px,
+    top: 62px,
+    fill: s.harbor.paper,
+    contents: "€ 84.50",
+    font-size: 12,
+    font-family: "SF Pro Display",
+    font-style: "Bold"
+  }
+
+  lineA = frame {
+    left: 9px,
+    top: 98px,
+    width: 78px,
+    height: 5px,
+    fill: s.harbor.foam,
+    corner-radius: 2px
+  }
+
+  lineB = frame {
+    left: 9px,
+    top: 112px,
+    width: 56px,
+    height: 5px,
+    fill: s.harbor.foam,
+    corner-radius: 2px
+  }
+
+  lineC = frame {
+    left: 9px,
+    top: 126px,
+    width: 68px,
+    height: 5px,
+    fill: s.harbor.foam,
+    corner-radius: 2px
+  }
+}
+
+export departureRow = frame {
+  left: 40px,
+  top: 240px,
+  width: 168px,
+  height: 48px,
+  fill: s.harbor.paper,
+  border: s.harbor.foam,
+  corner-radius: 10px,
+  children: [hour, place, detail, state],
+
+  hour = text {
+    left: 12px,
+    top: 15px,
+    fill: s.harbor.ink,
+    contents: "08:15",
+    font-size: 14,
+    font-family: "SF Pro Display",
+    font-style: "Bold"
+  }
+
+  place = text {
+    left: 62px,
+    top: 9px,
+    fill: s.harbor.ink,
+    contents: "Vik",
+    font-size: 11,
+    font-family: "SF Pro Text",
+    font-style: "Semibold"
+  }
+
+  detail = text {
+    left: 62px,
+    top: 25px,
+    fill: s.harbor.sea,
+    contents: "Pier 3",
+    font-size: 9,
+    font-family: "SF Pro Text",
+    font-style: "Regular"
+  }
+
+  state = frame {
+    left: 116px,
+    top: 15px,
+    width: 42px,
+    height: 18px,
+    fill: s.harbor.foam,
+    corner-radius: 9px,
+    children: stateText,
+
+    stateText = text {
+      left: 6px,
+      top: 4px,
+      fill: s.harbor.deep,
+      contents: "On time",
+      font-size: 8,
+      font-family: "SF Pro Text",
+      font-style: "Semibold"
+    }
+  }
+}
+
+export fareSummary = frame {
+  left: 248px,
+  top: 240px,
+  width: 150px,
+  height: 84px,
+  fill: s.harbor.deep,
+  corner-radius: 10px,
+  children: [labelText, total, rule, lineA, lineB],
+
+  labelText = text {
+    left: 12px,
+    top: 11px,
+    fill: s.harbor.foam,
+    contents: "Total",
+    font-size: 9,
+    font-family: "SF Pro Text",
+    font-style: "Medium"
+  }
+
+  total = text {
+    left: 12px,
+    top: 23px,
+    fill: s.harbor.paper,
+    contents: "€ 26.00",
+    font-size: 18,
+    font-family: "SF Pro Display",
+    font-style: "Bold"
+  }
+
+  rule = frame {
+    left: 12px,
+    top: 52px,
+    width: 126px,
+    height: 1px,
+    fill: s.harbor.sea
+  }
+
+  lineA = frame {
+    left: 12px,
+    top: 62px,
+    width: 62px,
+    height: 4px,
+    fill: s.harbor.sea,
+    corner-radius: 2px
+  }
+
+  lineB = frame {
+    left: 112px,
+    top: 62px,
+    width: 26px,
+    height: 4px,
+    fill: s.harbor.sea,
+    corner-radius: 2px
+  }
+}
+
+export payButton = frame {
+  left: 438px,
+  top: 240px,
+  width: 112px,
+  height: 34px,
+  layout: {
+    stack: {
+      justify-content: .center,
+      align-items: .center,
+      align-content: .center
+    }
+  },
+  fill: s.harbor.coral,
+  corner-radius: 17px,
+  children: payText,
+
+  payText = text {
+    fill: s.harbor.ink,
+    contents: "Buy ticket",
+    font-size: 12,
+    font-family: "SF Pro Text",
+    font-style: "Semibold"
+  }
+}
+
+export tabBar = frame {
+  left: 40px,
+  top: 360px,
+  width: 168px,
+  height: 40px,
+  fill: s.harbor.paper,
+  border: s.harbor.foam,
+  corner-radius: 20px,
+  children: [tabA, tabB, tabC],
+
+  tabA = frame {
+    left: 6px,
+    top: 6px,
+    width: 60px,
+    height: 28px,
+    fill: s.harbor.deep,
+    corner-radius: 14px
+  }
+
+  tabB = shape {
+    left: 84px,
+    top: 12px,
+    width: 16px,
+    height: 16px,
+    fill: s.harbor.muted,
+    type: .ellipse
+  }
+
+  tabC = shape {
+    left: 128px,
+    top: 12px,
+    width: 16px,
+    height: 16px,
+    fill: s.harbor.muted,
+    type: .ellipse
+  }
+}
+
+// Code component: un mapa en vivo hecho en React.
+export liveMap = frame {
+  left: 248px,
+  top: 360px,
+  width: 160px,
+  height: 96px,
+  fill: s.harbor.foam,
+  corner-radius: 10px,
+  overflow: .clip,
+  children: [coast, island, routeA, routeB, routeC, boat, port],
+
+  coast = shape {
+    left: -50px,
+    top: 40px,
+    width: 130px,
+    height: 100px,
+    fill: s.harbor.sand,
+    type: .ellipse
+  }
+
+  island = shape {
+    left: 104px,
+    top: -18px,
+    width: 80px,
+    height: 56px,
+    fill: s.harbor.sand,
+    type: .ellipse
+  }
+
+  routeA = shape {
+    left: 66px,
+    top: 52px,
+    width: 4px,
+    height: 4px,
+    fill: s.harbor.sea,
+    type: .ellipse
+  }
+
+  routeB = shape {
+    left: 78px,
+    top: 45px,
+    width: 4px,
+    height: 4px,
+    fill: s.harbor.sea,
+    type: .ellipse
+  }
+
+  routeC = shape {
+    left: 104px,
+    top: 32px,
+    width: 4px,
+    height: 4px,
+    fill: s.harbor.sea,
+    type: .ellipse
+  }
+
+  boat = shape {
+    left: 86px,
+    top: 34px,
+    width: 14px,
+    height: 14px,
+    fill: s.harbor.coral,
+    border: {color: s.harbor.paper, width: 2px},
+    type: .ellipse
+  }
+
+  port = shape {
+    left: 50px,
+    top: 54px,
+    width: 10px,
+    height: 10px,
+    fill: s.harbor.deep,
+    type: .ellipse
+  }
+}
