@@ -1,0 +1,350 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/componentes/boton.elyx" as b
+import "diseno/componentes/casilla.elyx" as k
+import "diseno/componentes/tipo.elyx" as kindTile
+import "diseno/componentes/segmentos.elyx" as sg
+import "diseno/componentes/buscador.elyx" as q
+import "diseno/componentes/ventana.elyx" as w
+import "diseno/componentes/miniatura.elyx" as mini
+import "diseno/componentes/tarjeta.elyx" as cards
+import "diseno/componentes/fila.elyx" as r
+import "diseno/bloques/barra-lateral.elyx" as side
+import "diseno/bloques/barra-importar.elyx" as bar
+
+// Archivo travel.elyx con miniaturas.
+export travelGroup = frame {
+  left: 40px,
+  top: 40px,
+  width: 684px,
+  layout: {stack: {direction: .column, item-gap: 10px}},
+  children: [head, grid],
+
+  head = frame : r.fileHeader {
+    width: 100%,
+
+    count {
+      contents: "2 of 3 selected"
+    }
+
+    nameText {
+      contents: "travel.elyx"
+    }
+
+    @with-variant(k.mixed)
+    check {}
+  }
+
+  grid = frame {
+    width: 100%,
+    layout: {stack: {item-gap: 16px}},
+    children: [one, two, three],
+
+    one = frame : cards.cardSelected {
+      preview {
+        overrides: [insert(shot, after = .nil)]
+      }
+
+      shot = frame : mini.departures {
+        left: 60px,
+        top: 16px
+      }
+    }
+
+    two = frame : cards.cardSelected {
+      preview {
+        overrides: [insert(shot, after = .nil)]
+      }
+
+      nameText {
+        contents: "Ticket"
+      }
+
+      shot = frame : mini.ticket {
+        left: 60px,
+        top: 16px
+      }
+    }
+
+    three = frame : cards.card {
+      meta {
+        contents: "Block · 358 × 72"
+      }
+
+      nameText {
+        contents: "Departure row"
+      }
+
+      @with-variant(kindTile.blockTile)
+      tile {}
+
+      preview {
+        overrides: [insert(shot, after = .nil)]
+      }
+
+      shot = frame : mini.departureRow {
+        left: 24px,
+        top: 44px
+      }
+    }
+  }
+}
+
+// Archivo account.elyx con miniaturas.
+export accountGroup = frame {
+  left: 40px,
+  top: 320px,
+  width: 684px,
+  layout: {stack: {direction: .column, item-gap: 10px}},
+  children: [head, grid],
+
+  head = frame : r.fileHeader {
+    width: 100%,
+
+    count {
+      contents: "1 of 3 selected"
+    }
+
+    nameText {
+      contents: "account.elyx"
+    }
+
+    @with-variant(k.mixed)
+    check {}
+  }
+
+  grid = frame {
+    width: 100%,
+    layout: {stack: {item-gap: 16px}},
+    children: [one, two, three],
+
+    one = frame : cards.cardSelected {
+      preview {
+        overrides: [insert(shot, after = .nil)]
+      }
+
+      nameText {
+        contents: "Wallet"
+      }
+
+      shot = frame : mini.wallet {
+        left: 60px,
+        top: 16px
+      }
+    }
+
+    two = frame : cards.card {
+      preview {
+        overrides: [insert(shot, after = .nil)]
+      }
+
+      nameText {
+        contents: "Sign in"
+      }
+
+      shot = frame : mini.signIn {
+        left: 60px,
+        top: 16px
+      }
+    }
+
+    three = frame : cards.card {
+      meta {
+        contents: "Block · 326 × 184"
+      }
+
+      nameText {
+        contents: "Fare summary"
+      }
+
+      @with-variant(kindTile.blockTile)
+      tile {}
+
+      preview {
+        overrides: [insert(shot, after = .nil)]
+      }
+
+      shot = frame : mini.fareSummary {
+        left: 33px,
+        top: 28px
+      }
+    }
+  }
+}
+
+// Archivo map.elyx, con un code component y una miniatura que falló.
+export mapGroup = frame {
+  left: 40px,
+  top: 600px,
+  width: 684px,
+  layout: {stack: {direction: .column, item-gap: 10px}},
+  children: [head, grid],
+
+  head = frame : r.fileHeader {
+    width: 100%,
+
+    count {
+      contents: "1 of 3 selected"
+    }
+
+    nameText {
+      contents: "map.elyx"
+    }
+
+    @with-variant(k.mixed)
+    check {}
+  }
+
+  grid = frame {
+    width: 100%,
+    layout: {stack: {item-gap: 16px}},
+    children: [one, two, three],
+
+    one = frame : cards.cardSelected {
+      meta {
+        contents: "Code component · imports as image"
+      }
+
+      nameText {
+        contents: "Live map"
+      }
+
+      @with-variant(kindTile.codeTile)
+      tile {}
+
+      preview {
+        overrides: [insert(shot, after = .nil)]
+      }
+
+      shot = frame : mini.liveMap {
+        left: 28px,
+        top: 20px
+      }
+    }
+
+    two = frame : cards.card {
+      meta {
+        contents: "Component · 3 variants"
+      }
+
+      nameText {
+        contents: "Tab bar"
+      }
+
+      @with-variant(kindTile.componentTile)
+      tile {}
+
+      preview {
+        overrides: [insert(shot, after = .nil)]
+      }
+
+      shot = frame : mini.tabBar {
+        left: 24px,
+        top: 48px
+      }
+    }
+
+    three = frame : cards.card {
+      preview {
+        overrides: [insert(shot, after = .nil)]
+      }
+
+      nameText {
+        contents: "Route"
+      }
+
+      shot = frame : cards.previewFailed {
+        left: 0px,
+        top: 0px
+      }
+    }
+  }
+}
+
+// Ventana del catálogo: barra lateral, panel de contenido y barra flotante.
+export catalogWindow = frame : w.wideWindow {
+  left: 800px,
+  top: 40px,
+  overrides: [
+    insert(sidebarArea, after = .nil),
+    insert(panel, after = w.wideWindow.lights)
+  ],
+
+  sidebarArea = frame : side.sidebar {
+    left: 0px,
+    top: 0px
+  }
+
+  panel = frame {
+    left: 228px,
+    top: 8px,
+    width: 724px,
+    height: 664px,
+    fill: c.ui.surface,
+    border: c.ui.line,
+    corner-radius: 12px,
+    overflow: .clip,
+    children: [list, fade, toolbar, dockBar],
+
+    list = frame {
+      left: 20px,
+      top: 76px,
+      width: 684px,
+      layout: {stack: {direction: .column, item-gap: 22px}},
+      children: [travel, account, map],
+
+      travel = frame : travelGroup {}
+
+      account = frame : accountGroup {}
+
+      map = frame : mapGroup {}
+    }
+
+    fade = frame {
+      left: 0px,
+      top: 544px,
+      width: 724px,
+      height: 130px,
+      fill: {
+        linear-gradient: {
+          angle: 180deg,
+          stops: [stop(0%, opacity(c.ui.surface, 0%)), stop(70%, c.ui.surface)]
+        }
+      }
+    }
+
+    toolbar = frame {
+      left: 0px,
+      top: 0px,
+      width: 724px,
+      height: 68px,
+      layout: {
+        stack: {align-items: .center, item-gap: 10px, align-content: .center}
+      },
+      fill: c.ui.surface,
+      padding: [0px, 20px],
+      children: [searchField, spacer, selectAll, view],
+
+      searchField = frame : q.search {
+        width: 320px
+      }
+
+      spacer = frame {
+        width: 100%,
+        height: 1px
+      }
+
+      selectAll = frame : b.link {
+        label {
+          contents: "Select all 42"
+        }
+      }
+
+      view = frame : sg.viewSwitch {}
+    }
+
+    dockBar = frame : bar.dock {
+      left: 20px,
+      top: 588px
+    }
+  }
+}

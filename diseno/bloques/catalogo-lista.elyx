@@ -1,0 +1,179 @@
+import "diseno/componentes/casilla.elyx" as k
+import "diseno/componentes/tipo.elyx" as kindTile
+import "diseno/componentes/fila.elyx" as r
+
+// Catálogo sin miniaturas: más elementos a la vista.
+export listGroups = frame {
+  left: 40px,
+  top: 40px,
+  width: 684px,
+  layout: {stack: {direction: .column, item-gap: 14px}},
+  children: [travel, account, map],
+
+  travel = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 2px}},
+    children: [head, one, two, three],
+
+    head = frame : r.fileHeader {
+      width: 100%,
+
+      count {
+        contents: "2 of 3 selected"
+      }
+
+      nameText {
+        contents: "travel.elyx"
+      }
+
+      @with-variant(k.mixed)
+      check {}
+    }
+
+    one = frame : r.itemRowSelected {
+      width: 100%
+    }
+
+    two = frame : r.itemRowSelected {
+      width: 100%,
+
+      nameText {
+        contents: "Ticket"
+      }
+    }
+
+    three = frame : r.itemRow {
+      width: 100%,
+
+      sizeText {
+        contents: "358 × 72"
+      }
+
+      kindText {
+        contents: "Block"
+      }
+
+      nameText {
+        contents: "Departure row"
+      }
+
+      @with-variant(kindTile.blockTile)
+      tile {}
+    }
+  }
+
+  account = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 2px}},
+    children: [head, one, two, three],
+
+    head = frame : r.fileHeader {
+      width: 100%,
+
+      count {
+        contents: "1 of 3 selected"
+      }
+
+      nameText {
+        contents: "account.elyx"
+      }
+
+      @with-variant(k.mixed)
+      check {}
+    }
+
+    one = frame : r.itemRowSelected {
+      width: 100%,
+
+      nameText {
+        contents: "Wallet"
+      }
+    }
+
+    two = frame : r.itemRow {
+      width: 100%,
+
+      nameText {
+        contents: "Sign in"
+      }
+    }
+
+    three = frame : r.itemRow {
+      width: 100%,
+
+      sizeText {
+        contents: "326 × 184"
+      }
+
+      kindText {
+        contents: "Block"
+      }
+
+      nameText {
+        contents: "Fare summary"
+      }
+
+      @with-variant(kindTile.blockTile)
+      tile {}
+    }
+  }
+
+  map = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 2px}},
+    children: [head, one, two],
+
+    head = frame : r.fileHeader {
+      width: 100%,
+
+      count {
+        contents: "1 of 3 selected"
+      }
+
+      nameText {
+        contents: "map.elyx"
+      }
+
+      @with-variant(k.mixed)
+      check {}
+    }
+
+    one = frame : r.itemRowSelected {
+      width: 100%,
+
+      sizeText {
+        contents: "358 × 220"
+      }
+
+      kindText {
+        contents: "Code component"
+      }
+
+      nameText {
+        contents: "Live map"
+      }
+
+      @with-variant(kindTile.codeTile)
+      tile {}
+    }
+
+    two = frame : r.itemRow {
+      width: 100%,
+
+      sizeText {
+        contents: "358 × 64"
+      }
+
+      kindText {
+        contents: "Component"
+      }
+
+      nameText {
+        contents: "Tab bar"
+      }
+
+      @with-variant(kindTile.componentTile)
+      tile {}
+    }
+  }
+}

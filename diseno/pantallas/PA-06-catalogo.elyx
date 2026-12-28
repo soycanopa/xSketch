@@ -1,0 +1,209 @@
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/componentes/boton.elyx" as b
+import "diseno/componentes/casilla.elyx" as k
+import "diseno/componentes/segmentos.elyx" as sg
+import "diseno/componentes/buscador.elyx" as q
+import "diseno/componentes/tarjeta.elyx" as cards
+import "diseno/bloques/barra-importar.elyx" as bar
+import "diseno/bloques/catalogo.elyx" as cat
+import "diseno/bloques/catalogo-lista.elyx" as rows
+
+// Catálogo con miniaturas y una selección parcial (RF-11, RF-13, RF-15).
+export catalog = frame : cat.catalogWindow {
+  left: 100px,
+  top: 100px
+}
+
+// Vista de lista, sin miniaturas.
+export catalogList = frame : cat.catalogWindow {
+  left: 1200px,
+  top: 100px,
+
+  panel {
+    toolbar {
+      @with-variant(sg.viewSwitchList)
+      view {}
+    }
+
+    list {
+      overrides: [insert(rowsArea, after = .nil)],
+
+      map {
+        display: .none
+      }
+
+      account {
+        display: .none
+      }
+
+      travel {
+        display: .none
+      }
+    }
+  }
+
+  rowsArea = frame : rows.listGroups {
+    width: 100%
+  }
+}
+
+// Recién abierto: nada seleccionado, importar deshabilitado (RF-18).
+export catalogUnselected = frame : cat.catalogWindow {
+  left: 100px,
+  top: 880px,
+
+  panel {
+    @with-variant(bar.dockEmpty)
+    dockBar {}
+
+    list {
+      map {
+        display: .none
+      }
+
+      account {
+        grid {
+          @with-variant(cards.card)
+          one {}
+        }
+
+        head {
+          count {
+            contents: "3 items"
+          }
+
+          @with-variant(k.off)
+          check {}
+        }
+      }
+
+      travel {
+        grid {
+          @with-variant(cards.card)
+          two {}
+
+          @with-variant(cards.card)
+          one {}
+        }
+
+        head {
+          count {
+            contents: "3 items"
+          }
+
+          @with-variant(k.off)
+          check {}
+        }
+      }
+    }
+  }
+
+  sidebarArea {
+    files {
+      f3 {
+        count {
+          display: .none
+        }
+      }
+
+      f2 {
+        count {
+          display: .none
+        }
+      }
+
+      f1 {
+        count {
+          display: .none
+        }
+      }
+    }
+  }
+}
+
+// Búsqueda sin resultados: la selección se conserva (RF-12).
+export catalogNoResults = frame : cat.catalogWindow {
+  left: 1200px,
+  top: 880px,
+
+  panel {
+    overrides: [insert(emptyState, after = cat.catalogWindow.panel.toolbar)],
+
+    toolbar {
+      selectAll {
+        display: .none
+      }
+
+      @with-variant(q.searchFilled)
+      searchField {
+        value {
+          contents: "passport"
+        }
+      }
+    }
+
+    list {
+      map {
+        display: .none
+      }
+
+      account {
+        display: .none
+      }
+
+      travel {
+        display: .none
+      }
+    }
+  }
+
+  emptyState = frame {
+    left: 162px,
+    top: 230px,
+    width: 400px,
+    layout: {stack: {direction: .column, align-items: .center, item-gap: 8px}},
+    children: [line, hint, reset],
+
+    line = text : t.heading {
+      contents: "Nothing matches “passport”"
+    }
+
+    hint = text : t.body {
+      contents: "Your 4 selected items are still selected."
+    }
+
+    reset = frame : b.small {
+      glyph {
+        display: .none
+      }
+
+      label {
+        contents: "Clear search"
+      }
+    }
+  }
+}
+
+@with-context(appearance="dark")
+export catalogDark = frame : catalog {
+  left: 100px,
+  top: 1660px
+}
+
+@with-context(appearance="dark")
+export catalogListDark = frame : catalogList {
+  left: 1200px,
+  top: 1660px
+}
+
+@with-context(appearance="dark")
+export catalogUnselectedDark = frame : catalogUnselected {
+  left: 100px,
+  top: 2440px
+}
+
+@with-context(appearance="dark")
+export catalogNoResultsDark = frame : catalogNoResults {
+  left: 1200px,
+  top: 2440px
+}

@@ -1,0 +1,99 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/componentes/boton.elyx" as b
+import "diseno/recursos/iconos/ajustes.svg" as slidersIcon
+import "diseno/recursos/iconos/chevron-abajo.svg" as chevronDown
+
+// Barra flotante: opciones a la izquierda, selección e importar a la derecha.
+@variants(dockEmpty)
+export dock = frame {
+  left: 40px,
+  top: 40px,
+  width: 684px,
+  height: 60px,
+  layout: {stack: {align-items: .center, item-gap: 8px, align-content: .center}},
+  fill: c.ui.raised,
+  border: c.ui.line,
+  shadow: {
+    drop-shadow: {
+      color: c.ui.shadow,
+      offset: point(0px, 8px),
+      blur-radius: 24px
+    }
+  },
+  corner-radius: 30px,
+  padding: [0px, 10px],
+  children: [options, spacer, count, clear, go],
+
+  options = frame {
+    height: 40px,
+    layout: {
+      stack: {align-items: .center, item-gap: 8px, align-content: .center}
+    },
+    fill: c.ui.control,
+    corner-radius: 20px,
+    padding: [0px, 14px],
+    children: [glyph, label, chevron],
+
+    glyph = asset {
+      width: 16px,
+      height: 16px,
+      fill: c.ui.ink,
+      contents: slidersIcon
+    }
+
+    label = text : t.strong {
+      contents: "New page · Linked · Light · English"
+    }
+
+    chevron = asset {
+      width: 14px,
+      height: 14px,
+      fill: c.ui.ink-tertiary,
+      contents: chevronDown
+    }
+  }
+
+  spacer = frame {
+    width: 100%,
+    height: 1px
+  }
+
+  count = text : t.strong {
+    contents: "4 selected"
+  }
+
+  clear = frame : b.link {}
+
+  go = frame : b.primary {
+    glyph {
+      display: .none
+    }
+
+    label {
+      contents: "Import 4 items"
+    }
+  }
+}
+
+export dockEmpty = frame : dock {
+  left: 40px,
+  top: 140px,
+
+  @with-variant(b.primaryDisabled)
+  go {
+    label {
+      contents: "Import"
+    }
+  }
+
+  count {
+    fill[0].color: c.ui.ink-tertiary,
+    contents: "Select something to import",
+    font-style: "Regular"
+  }
+
+  clear {
+    display: .none
+  }
+}

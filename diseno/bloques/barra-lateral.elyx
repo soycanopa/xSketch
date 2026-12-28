@@ -1,0 +1,208 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/recursos/iconos/pantalla.svg" as screenIcon
+import "diseno/recursos/iconos/bloque.svg" as blockIcon
+import "diseno/recursos/iconos/componente.svg" as componentIcon
+import "diseno/recursos/iconos/codigo.svg" as codeIcon
+import "diseno/componentes/carpeta.elyx" as folders
+import "diseno/componentes/fila.elyx" as r
+import "diseno/componentes/aviso.elyx" as n
+import "diseno/recursos/iconos/chevron-abajo.svg" as chevronDown
+
+// Proyecto, filtros por tipo, archivos y estado del CLI.
+export sidebar = frame {
+  left: 40px,
+  top: 40px,
+  width: 228px,
+  height: 680px,
+  children: [project, filters, filesTitle, files, status],
+
+  project = frame {
+    left: 12px,
+    top: 48px,
+    width: 204px,
+    height: 48px,
+    layout: {
+      stack: {align-items: .center, item-gap: 10px, align-content: .center}
+    },
+    padding: [0px, 8px],
+    children: [glyph, texts, chevron],
+
+    glyph = frame : folders.folderSmall {
+      width: 40px
+    }
+
+    texts = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 2px}},
+      children: [nameText, pathText],
+
+      nameText = text : t.strong {
+        contents: "Harbor",
+        font-style: "Semibold"
+      }
+
+      pathText = text : t.caption {
+        contents: "~/Design/harbor"
+      }
+    }
+
+    chevron = asset {
+      width: 16px,
+      height: 16px,
+      fill: c.ui.ink-tertiary,
+      contents: chevronDown
+    }
+  }
+
+  filters = frame {
+    left: 12px,
+    top: 112px,
+    width: 204px,
+    layout: {stack: {direction: .column, item-gap: 2px}},
+    children: [all, screens, blocks, components, codes],
+
+    all = frame : r.navItemActive {
+      label {
+        contents: "Everything"
+      }
+
+      count {
+        contents: "42"
+      }
+    }
+
+    screens = frame : r.navItem {
+      glyph {
+        contents: screenIcon
+      }
+    }
+
+    blocks = frame : r.navItem {
+      glyph {
+        contents: blockIcon
+      }
+
+      label {
+        contents: "Blocks"
+      }
+
+      count {
+        contents: "9"
+      }
+    }
+
+    components = frame : r.navItem {
+      glyph {
+        contents: componentIcon
+      }
+
+      label {
+        contents: "Components"
+      }
+
+      count {
+        contents: "18"
+      }
+    }
+
+    codes = frame : r.navItem {
+      glyph {
+        contents: codeIcon
+      }
+
+      label {
+        contents: "Code components"
+      }
+
+      count {
+        contents: "3"
+      }
+    }
+  }
+
+  filesTitle = text : t.captionStrong {
+    left: 22px,
+    top: 320px,
+    contents: "Files"
+  }
+
+  files = frame {
+    left: 12px,
+    top: 342px,
+    width: 204px,
+    layout: {stack: {direction: .column, item-gap: 1px}},
+    children: [f1, f2, f3, f4, f5, f6, f7],
+
+    f1 = frame : r.treeItem {
+      count {
+        contents: "2"
+      }
+    }
+
+    f2 = frame : r.treeItem {
+      label {
+        contents: "account.elyx"
+      }
+
+      count {
+        contents: "1"
+      }
+    }
+
+    f3 = frame : r.treeItem {
+      label {
+        contents: "map.elyx"
+      }
+
+      count {
+        contents: "1"
+      }
+    }
+
+    f4 = frame : r.treeItem {
+      count {
+        display: .none
+      }
+
+      label {
+        contents: "booking.elyx"
+      }
+    }
+
+    f5 = frame : r.treeItem {
+      count {
+        display: .none
+      }
+
+      label {
+        contents: "buttons.elyx"
+      }
+    }
+
+    f6 = frame : r.treeItem {
+      count {
+        display: .none
+      }
+
+      label {
+        contents: "navigation.elyx"
+      }
+    }
+
+    f7 = frame : r.treeItem {
+      count {
+        display: .none
+      }
+
+      label {
+        contents: "seats.elyx"
+      }
+    }
+  }
+
+  status = frame : n.cliStatus {
+    left: 22px,
+    top: 644px
+  }
+}
