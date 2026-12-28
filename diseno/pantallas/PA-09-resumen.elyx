@@ -1,0 +1,312 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/componentes/boton.elyx" as b
+import "diseno/componentes/ventana.elyx" as w
+import "diseno/recursos/iconos/aviso.svg" as warningIcon
+import "diseno/recursos/iconos/error.svg" as errorIcon
+import "diseno/recursos/iconos/listo.svg" as okIcon
+import "diseno/bloques/resumen.elyx" as s
+import "diseno/recursos/iconos/color.svg" as colorIcon
+import "diseno/recursos/iconos/texto.svg" as fontIcon
+
+// Todo entró: la página de Sketch, los conteos y lo que conviene revisar (RF-55, RF-60).
+export summary = frame : w.compactWindow {
+  left: 100px,
+  top: 100px,
+  overrides: [
+    insert(heroArea, after = .nil),
+    insert(content, after = w.compactWindow.lights)
+  ],
+
+  heroArea = frame : s.heroPage {
+    left: 0px,
+    top: 0px
+  }
+
+  content = frame {
+    left: 32px,
+    top: 260px,
+    width: 376px,
+    height: 328px,
+    layout: {stack: {direction: .column, justify-content: .space-between}},
+    children: [words, actions],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 18px}},
+      children: [heads, counts, review],
+
+      heads = frame {
+        width: 100%,
+        layout: {stack: {direction: .column, item-gap: 6px}},
+        children: [titleRow, bodyText],
+
+        titleRow = frame {
+          width: 100%,
+          layout: {
+            stack: {align-items: .center, item-gap: 8px, align-content: .center}
+          },
+          children: [glyph, titleText],
+
+          glyph = asset {
+            width: 22px,
+            height: 22px,
+            fill: c.status.success,
+            contents: okIcon
+          }
+
+          titleText = text : t.title {
+            contents: "4 items are in Sketch"
+          }
+        }
+
+        bodyText = text : t.body {
+          width: 100%,
+          contents: "They’re on the new page Harbor, ready to edit."
+        }
+      }
+
+      counts = frame : s.figures {
+        width: 100%
+      }
+
+      review = frame {
+        width: 100%,
+        layout: {stack: {direction: .column}},
+        fill: c.ui.sunken,
+        corner-radius: 14px,
+        children: [one, rule, two],
+
+        one = frame : s.checkRow {
+          width: 100%
+        }
+
+        rule = frame {
+          width: 100%,
+          height: 1px,
+          fill: c.ui.line
+        }
+
+        two = frame : s.checkRow {
+          width: 100%,
+
+          tile {
+            fill[0].color: c.status.warning-soft,
+
+            glyph {
+              fill[0].color: c.status.warning,
+              contents: fontIcon
+            }
+          }
+
+          texts {
+            detail {
+              contents: "8 text layers use a fallback font for now."
+            }
+
+            nameText {
+              contents: "Inter isn’t installed"
+            }
+          }
+        }
+      }
+    }
+
+    actions = frame {
+      width: 100%,
+      layout: {stack: {item-gap: 10px}},
+      children: [back, close],
+
+      back = frame : b.secondary {
+        width: 183px,
+        height: 44px,
+
+        glyph {
+          display: .none
+        }
+
+        label {
+          contents: "Import more"
+        }
+      }
+
+      close = frame : b.primary {
+        width: 183px,
+        height: 44px,
+
+        glyph {
+          display: .none
+        }
+
+        label {
+          contents: "Done"
+        }
+      }
+    }
+  }
+}
+
+// Un elemento falló; el resto entró (RNF-05).
+export summaryPartial = frame : summary {
+  left: 640px,
+  top: 100px,
+
+  content {
+    words {
+      review {
+        one {
+          tile {
+            fill[0].color: c.status.danger-soft,
+
+            glyph {
+              fill[0].color: c.status.danger,
+              contents: errorIcon
+            }
+          }
+
+          texts {
+            detail {
+              contents: "Then import Wallet again."
+            }
+
+            nameText {
+              contents: "Fix account.elyx, line 42"
+            }
+          }
+        }
+
+        two {
+          tile {
+            glyph {
+              contents: colorIcon
+            }
+          }
+
+          texts {
+            detail {
+              contents: "Your document already had it with another value."
+            }
+
+            nameText {
+              contents: "“brand/coral” kept its Sketch color"
+            }
+          }
+        }
+      }
+
+      heads {
+        titleRow {
+          glyph {
+            fill[0].color: c.status.warning,
+            contents: warningIcon
+          }
+
+          titleText {
+            contents: "3 of 4 items are in Sketch"
+          }
+        }
+
+        bodyText {
+          contents: "Wallet couldn’t be imported. The rest is on the page Harbor."
+        }
+      }
+
+      counts {
+        colors {
+          number {
+            contents: "9"
+          }
+        }
+
+        layers {
+          number {
+            contents: "166"
+          }
+        }
+      }
+    }
+  }
+
+  @with-variant(s.heroPartial)
+  heroArea {}
+}
+
+// Se detuvo a mitad: qué alcanzó a entrar (RF-64).
+export summaryStopped = frame : summary {
+  left: 1180px,
+  top: 100px,
+
+  content {
+    words {
+      heads {
+        titleRow {
+          glyph {
+            fill[0].color: c.status.warning,
+            contents: warningIcon
+          }
+
+          titleText {
+            contents: "Import stopped"
+          }
+        }
+
+        bodyText {
+          contents: "Departures is on the page Harbor. Ticket, Wallet and Live map weren’t imported and are still selected."
+        }
+      }
+
+      review {
+        display: .none
+      }
+
+      counts {
+        colors {
+          number {
+            contents: "5"
+          }
+        }
+
+        components {
+          number {
+            contents: "2"
+          }
+        }
+
+        layers {
+          number {
+            contents: "48"
+          }
+        }
+      }
+    }
+
+    actions {
+      back {
+        label {
+          contents: "Back to selection"
+        }
+      }
+    }
+  }
+
+  @with-variant(s.heroStopped)
+  heroArea {}
+}
+
+@with-context(appearance="dark")
+export summaryDark = frame : summary {
+  left: 100px,
+  top: 820px
+}
+
+@with-context(appearance="dark")
+export summaryPartialDark = frame : summaryPartial {
+  left: 640px,
+  top: 820px
+}
+
+@with-context(appearance="dark")
+export summaryStoppedDark = frame : summaryStopped {
+  left: 1180px,
+  top: 820px
+}

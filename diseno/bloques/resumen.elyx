@@ -1,0 +1,270 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/componentes/tipo.elyx" as kindTile
+import "diseno/componentes/miniatura.elyx" as mini
+import "diseno/recursos/iconos/error.svg" as errorIcon
+import "diseno/recursos/ilustraciones/puntos.svg" as dotsSvg
+
+// Hueco de un elemento que no llegó a entrar.
+@variants(ghostFailed)
+export ghost = frame {
+  left: 520px,
+  top: 40px,
+  width: 69px,
+  height: 108px,
+  border: {color: c.ui.line-strong, dash: [4px, 4px]},
+  corner-radius: 6px
+}
+
+export ghostFailed = frame : ghost {
+  left: 640px,
+  top: 40px,
+  border[0].color: c.status.danger,
+  fill[0].color: c.status.danger-soft,
+  overrides: [insert(failGlyph, after = .nil)],
+
+  failGlyph = asset {
+    left: 25px,
+    top: 45px,
+    width: 18px,
+    height: 18px,
+    fill: c.status.danger,
+    contents: errorIcon
+  }
+}
+
+// La página de Sketch con lo que acaba de entrar, a escala.
+@variants(heroPartial, heroStopped)
+export heroPage = frame {
+  left: 40px,
+  top: 280px,
+  width: 440px,
+  height: 252px,
+  fill: c.ui.sunken,
+  overflow: .clip,
+  children: [dots, fade, nameA, nameB, nameC, nameD, shotA, shotB, shotC, shotD],
+
+  dots = asset {
+    left: 0px,
+    top: 0px,
+    width: 440px,
+    height: 280px,
+    opacity: 0.12,
+    fill: c.ui.ink,
+    contents: dotsSvg
+  }
+
+  fade = frame {
+    left: 0px,
+    top: 152px,
+    width: 440px,
+    height: 100px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [stop(0%, opacity(c.ui.surface, 0%)), stop(100%, c.ui.surface)]
+      }
+    }
+  }
+
+  nameA = text : t.caption {
+    left: 35px,
+    top: 78px,
+    contents: "Departures",
+    font-size: 10
+  }
+
+  nameB = text : t.caption {
+    left: 120px,
+    top: 78px,
+    contents: "Ticket",
+    font-size: 10
+  }
+
+  nameC = text : t.caption {
+    left: 205px,
+    top: 78px,
+    contents: "Wallet",
+    font-size: 10
+  }
+
+  nameD = text : t.caption {
+    left: 290px,
+    top: 78px,
+    contents: "Live map",
+    font-size: 10
+  }
+
+  shotA = frame : mini.departures {
+    left: 35px,
+    top: 98px,
+    transform: [0.72, 0, 0, 0, 0.72, 0],
+    shadow[0].drop-shadow.blur-radius: 16px,
+    shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 14.1176%),
+    shadow[0].drop-shadow.offset: [0px, 6px]
+  }
+
+  shotB = frame : mini.ticket {
+    left: 120px,
+    top: 98px,
+    transform: [0.72, 0, 0, 0, 0.72, 0],
+    shadow[0].drop-shadow.blur-radius: 16px,
+    shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 14.1176%),
+    shadow[0].drop-shadow.offset: [0px, 6px]
+  }
+
+  shotC = frame : mini.wallet {
+    left: 205px,
+    top: 98px,
+    transform: [0.72, 0, 0, 0, 0.72, 0],
+    shadow[0].drop-shadow.blur-radius: 16px,
+    shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 14.1176%),
+    shadow[0].drop-shadow.offset: [0px, 6px]
+  }
+
+  shotD = frame : mini.liveMap {
+    left: 290px,
+    top: 98px,
+    transform: [0.72, 0, 0, 0, 0.72, 0],
+    shadow[0].drop-shadow.blur-radius: 16px,
+    shadow[0].drop-shadow.color: rgb(0%, 0%, 0%, 14.1176%),
+    shadow[0].drop-shadow.offset: [0px, 6px]
+  }
+}
+
+export heroPartial = frame : heroPage {
+  left: 520px,
+  top: 280px,
+  overrides: [insert(missC, after = heroPage.shotD)],
+
+  nameC {
+    fill[0].color: c.status.danger
+  }
+
+  shotC {
+    display: .none
+  }
+
+  missC = frame : ghostFailed {
+    left: 205px,
+    top: 98px
+  }
+}
+
+export heroStopped = frame : heroPage {
+  left: 1000px,
+  top: 280px,
+  overrides: [
+    insert(missB, after = heroPage.shotD),
+    insert(missC, after = missB),
+    insert(missD, after = missC)
+  ],
+
+  shotD {
+    display: .none
+  }
+
+  shotC {
+    display: .none
+  }
+
+  shotB {
+    display: .none
+  }
+
+  missB = frame : ghost {
+    left: 120px,
+    top: 98px
+  }
+
+  missC = frame : ghost {
+    left: 205px,
+    top: 98px
+  }
+
+  missD = frame : ghost {
+    left: 290px,
+    top: 98px,
+    width: 115px,
+    height: 69px
+  }
+}
+
+// Un conteo y su nombre.
+export figure = frame {
+  left: 520px,
+  top: 180px,
+  width: 112px,
+  layout: {stack: {direction: .column, item-gap: 1px}},
+  children: [number, label],
+
+  number = text : t.heading {
+    contents: "214",
+    font-size: 17
+  }
+
+  label = text : t.caption {
+    contents: "Layers"
+  }
+}
+
+export figures = frame {
+  left: 40px,
+  top: 580px,
+  width: 376px,
+  layout: {stack: {item-gap: 20px}},
+  children: [layers, components, colors],
+
+  layers = frame : figure {}
+
+  components = frame : figure {
+    number {
+      contents: "6"
+    }
+
+    label {
+      contents: "Components"
+    }
+  }
+
+  colors = frame : figure {
+    number {
+      contents: "11"
+    }
+
+    label {
+      contents: "Color variables"
+    }
+  }
+}
+
+// Algo que conviene revisar después de importar.
+export checkRow = frame {
+  left: 520px,
+  top: 580px,
+  width: 376px,
+  layout: {
+    stack: {align-items: .center, item-gap: 12px, align-content: .center}
+  },
+  padding: [11px, 14px],
+  children: [tile, texts],
+
+  tile = frame : kindTile.codeTile {}
+
+  texts = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 2px}},
+    children: [nameText, detail],
+
+    nameText = text : t.strong {
+      width: 100%,
+      contents: "Live map is an image"
+    }
+
+    detail = text : t.body {
+      width: 100%,
+      contents: "React components have no layers to edit.",
+      font-size: 12
+    }
+  }
+}
