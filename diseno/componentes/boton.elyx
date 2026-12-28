@@ -1,0 +1,149 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/tokens/medidas.elyx" as m
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/recursos/iconos/carpeta.svg" as folderIcon
+import "diseno/recursos/iconos/ajustes.svg" as slidersIcon
+
+// Acción principal: una sola por ventana.
+@variants(primaryDisabled)
+export primary = frame {
+  left: 40px,
+  top: 40px,
+  height: 40px,
+  layout: {
+    stack: {
+      justify-content: .center,
+      align-items: .center,
+      item-gap: 8px,
+      align-content: .center
+    }
+  },
+  fill: c.ui.primary,
+  corner-radius: m.radius.pill,
+  padding: [0px, 20px],
+  children: [glyph, label],
+
+  glyph = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.ui.on-primary,
+    contents: folderIcon
+  }
+
+  label = text : t.strong {
+    contents: "Choose folder…",
+    fill[0].color: c.ui.on-primary
+  }
+}
+
+export secondary = frame {
+  left: 40px,
+  top: 100px,
+  height: 40px,
+  layout: {
+    stack: {
+      justify-content: .center,
+      align-items: .center,
+      item-gap: 8px,
+      align-content: .center
+    }
+  },
+  fill: c.ui.control,
+  corner-radius: m.radius.pill,
+  padding: [0px, 20px],
+  children: [glyph, label],
+
+  glyph = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.ui.ink,
+    contents: folderIcon
+  }
+
+  label = text : t.strong {
+    contents: "Choose another folder…"
+  }
+}
+
+// Acción dentro de una fila o tarjeta.
+export small = frame {
+  left: 40px,
+  top: 160px,
+  height: 28px,
+  layout: {
+    stack: {
+      justify-content: .center,
+      align-items: .center,
+      item-gap: 6px,
+      align-content: .center
+    }
+  },
+  fill: c.ui.control,
+  corner-radius: 14px,
+  padding: [0px, 12px],
+  children: [glyph, label],
+
+  glyph = asset {
+    width: 14px,
+    height: 14px,
+    fill: c.ui.ink,
+    contents: folderIcon
+  }
+
+  label = text : t.strong {
+    contents: "Open",
+    font-size: 12
+  }
+}
+
+// Acción de texto, sin fondo.
+export link = frame {
+  left: 40px,
+  top: 208px,
+  height: 28px,
+  layout: {stack: {align-items: .center, align-content: .center}},
+  corner-radius: m.radius.s,
+  padding: [0px, 8px],
+  children: label,
+
+  label = text : t.strong {
+    contents: "Clear",
+    font-size: 12,
+    fill[0].color: c.ui.ink-secondary
+  }
+}
+
+// Botón con solo un ícono.
+export iconOnly = frame {
+  left: 40px,
+  top: 256px,
+  width: 32px,
+  height: 32px,
+  fill: c.ui.control,
+  corner-radius: 16px,
+  children: glyph,
+
+  glyph = asset {
+    left: 8px,
+    top: 8px,
+    width: 16px,
+    height: 16px,
+    fill: c.ui.ink,
+    contents: slidersIcon
+  }
+}
+
+// Importar sin selección o sin CLI listo (RF-18).
+export primaryDisabled = frame : primary {
+  left: 260px,
+  top: 40px,
+  fill[0].color: c.ui.control,
+
+  label {
+    fill[0].color: c.ui.ink-tertiary
+  }
+
+  glyph {
+    display: .none
+  }
+}

@@ -1,0 +1,55 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/recursos/iconos/buscar.svg" as searchIcon
+import "diseno/recursos/iconos/cerrar.svg" as closeIcon
+
+@variants(searchFilled)
+export search = frame {
+  left: 40px,
+  top: 40px,
+  width: 320px,
+  height: 36px,
+  layout: {stack: {align-items: .center, item-gap: 8px, align-content: .center}},
+  fill: c.ui.sunken,
+  border: c.ui.line,
+  corner-radius: 18px,
+  padding: [0px, 12px],
+  children: [glyph, value],
+
+  glyph = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.ui.ink-tertiary,
+    contents: searchIcon
+  }
+
+  value = text : t.body {
+    contents: "Search by name or file",
+    fill[0].color: c.ui.ink-tertiary
+  }
+}
+
+// Con texto escrito y foco visible.
+export searchFilled = frame : search {
+  left: 460px,
+  top: 110px,
+  border[0].color: c.ui.accent,
+  border[0].width: 2px,
+  fill[0].color: c.ui.surface,
+  overrides: [insert(clear, after = search.value)],
+
+  value {
+    fill[0].color: c.ui.ink,
+    contents: "wallet"
+  }
+
+  clear = asset {
+    top: 11px,
+    right: 12px,
+    width: 14px,
+    height: 14px,
+    ignore-stack: .true,
+    fill: c.ui.ink-secondary,
+    contents: closeIcon
+  }
+}

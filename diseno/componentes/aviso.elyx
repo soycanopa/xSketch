@@ -1,0 +1,137 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/tokens/medidas.elyx" as m
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/recursos/iconos/aviso.svg" as warningIcon
+import "diseno/recursos/iconos/error.svg" as errorIcon
+import "diseno/recursos/iconos/listo.svg" as okIcon
+import "diseno/recursos/iconos/terminal.svg" as terminalIcon
+import "diseno/recursos/iconos/copiar.svg" as copyIcon
+
+// Ícono de estado con su fondo.
+@variants(errorBadge, okBadge)
+export warningBadge = frame {
+  left: 40px,
+  top: 40px,
+  width: 32px,
+  height: 32px,
+  fill: c.status.warning-soft,
+  corner-radius: 10px,
+  children: glyph,
+
+  glyph = asset {
+    left: 7px,
+    top: 7px,
+    width: 18px,
+    height: 18px,
+    fill: c.status.warning,
+    contents: warningIcon
+  }
+}
+
+export errorBadge = frame : warningBadge {
+  left: 180px,
+  top: 40px,
+  fill[0].color: c.status.danger-soft,
+
+  glyph {
+    fill[0].color: c.status.danger,
+    contents: errorIcon
+  }
+}
+
+export okBadge = frame : warningBadge {
+  left: 300px,
+  top: 40px,
+  fill[0].color: c.status.success-soft,
+
+  glyph {
+    fill[0].color: c.status.success,
+    contents: okIcon
+  }
+}
+
+// Mensaje con detalle: advertencias, errores y fallbacks (RF-60, RF-63).
+export notice = frame {
+  left: 40px,
+  top: 110px,
+  width: 376px,
+  layout: {stack: {item-gap: 12px}},
+  fill: c.ui.sunken,
+  corner-radius: m.radius.l,
+  padding: 12px,
+  children: [badge, texts],
+
+  badge = frame : warningBadge {}
+
+  texts = frame {
+    width: 100%,
+    layout: {stack: {direction: .column, item-gap: 3px}},
+    children: [titleText, detail],
+
+    titleText = text : t.strong {
+      width: 100%,
+      contents: "Inter isn’t installed"
+    }
+
+    detail = text : t.body {
+      width: 100%,
+      contents: "Used in 8 text layers. They were imported and Sketch shows a fallback.",
+      font-size: 12
+    }
+  }
+}
+
+// Comando para copiar.
+export command = frame {
+  left: 40px,
+  top: 220px,
+  width: 376px,
+  height: 44px,
+  layout: {
+    stack: {align-items: .center, item-gap: 10px, align-content: .center}
+  },
+  fill: c.ui.sunken,
+  border: c.ui.line,
+  corner-radius: m.radius.m,
+  padding: [0px, 14px],
+  children: [glyph, value, copyGlyph],
+
+  glyph = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.ui.ink-tertiary,
+    contents: terminalIcon
+  }
+
+  value = text : t.mono {
+    width: 100%,
+    contents: "npm install -g @elyx-design/cli"
+  }
+
+  copyGlyph = asset {
+    width: 16px,
+    height: 16px,
+    fill: c.ui.ink-secondary,
+    contents: copyIcon
+  }
+}
+
+// Estado del CLI, visible antes de importar (RF-04).
+export cliStatus = frame {
+  left: 40px,
+  top: 300px,
+  height: 20px,
+  layout: {stack: {align-items: .center, item-gap: 7px, align-content: .center}},
+  children: [dot, label],
+
+  dot = frame {
+    width: 7px,
+    height: 7px,
+    fill: c.status.success,
+    corner-radius: 3.5px
+  }
+
+  label = text : t.caption {
+    contents: "Elyx CLI 1.0.3 is ready"
+  }
+}

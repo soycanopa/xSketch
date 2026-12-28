@@ -1,0 +1,88 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/tokens/medidas.elyx" as m
+
+// Botones de macOS. Los dibuja el sistema (titleBarStyle hiddenInset); aquí solo reservan su lugar.
+export trafficLights = frame {
+  left: 40px,
+  top: 40px,
+  width: 52px,
+  height: 12px,
+  layout: {stack: {item-gap: 8px}},
+  children: [closeDot, minDot, zoomDot],
+
+  closeDot = frame {
+    width: 12px,
+    height: 12px,
+    fill: rgb(100%, 37.2549%, 34.1176%),
+    border: {color: rgb(0%, 0%, 0%, 10.1961%), width: 0.5px},
+    corner-radius: 6px
+  }
+
+  minDot = frame {
+    width: 12px,
+    height: 12px,
+    fill: rgb(99.6078%, 73.7255%, 18.0392%),
+    border: {color: rgb(0%, 0%, 0%, 10.1961%), width: 0.5px},
+    corner-radius: 6px
+  }
+
+  zoomDot = frame {
+    width: 12px,
+    height: 12px,
+    fill: rgb(15.6863%, 78.4314%, 25.098%),
+    border: {color: rgb(0%, 0%, 0%, 10.1961%), width: 0.5px},
+    corner-radius: 6px
+  }
+}
+
+// Ventana compacta: inicio, diagnóstico, progreso y resumen. Deja ver el lienzo de Sketch.
+export compactWindow = frame {
+  left: 40px,
+  top: 100px,
+  width: 440px,
+  height: 620px,
+  fill: c.ui.surface,
+  border: {color: c.ui.line, position: .outside},
+  shadow: {
+    drop-shadow: {
+      color: c.ui.shadow,
+      offset: point(0px, 18px),
+      blur-radius: 44px
+    }
+  },
+  corner-radius: m.radius.window,
+  corner-smoothing: 0.6,
+  overflow: .clip,
+  children: lights,
+
+  lights = frame : trafficLights {
+    left: 18px,
+    top: 18px
+  }
+}
+
+// Ventana amplia: catálogo y opciones.
+export wideWindow = frame {
+  left: 560px,
+  top: 100px,
+  width: 960px,
+  height: 680px,
+  fill: c.ui.shell,
+  border: {color: c.ui.line, position: .outside},
+  shadow: {
+    drop-shadow: {
+      color: c.ui.shadow,
+      offset: point(0px, 18px),
+      blur-radius: 44px
+    }
+  },
+  corner-radius: m.radius.window,
+  corner-smoothing: 0.6,
+  overflow: .clip,
+  children: lights,
+
+  lights = frame : trafficLights {
+    left: 18px,
+    top: 18px
+  }
+}

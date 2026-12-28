@@ -1,0 +1,77 @@
+import "diseno/tokens/colores.elyx" as c
+
+// Título de las ventanas compactas.
+export title = text {
+  left: 40px,
+  top: 40px,
+  fill: c.ui.ink,
+  contents: "Bring your Elyx designs into Sketch",
+  font-size: 24,
+  font-family: "SF Pro Display",
+  font-style: "Semibold",
+  letter-spacing: -0.5%
+}
+
+// Título de sección, diálogo o archivo.
+export heading = text {
+  left: 40px,
+  top: 92px,
+  fill: c.ui.ink,
+  contents: "Import options",
+  font-size: 15,
+  font-family: "SF Pro Text",
+  font-style: "Semibold"
+}
+
+// Texto principal de controles y filas.
+export strong = text {
+  left: 40px,
+  top: 132px,
+  fill: c.ui.ink,
+  contents: "Departures",
+  font-size: 13,
+  font-family: "SF Pro Text",
+  font-style: "Medium"
+}
+
+export body = text {
+  left: 40px,
+  top: 168px,
+  fill: c.ui.ink-secondary,
+  contents: "Everything arrives as native, editable layers.",
+  font-size: 13,
+  font-family: "SF Pro Text",
+  font-style: "Regular"
+}
+
+// Metadatos, conteos y rutas.
+export caption = text {
+  left: 40px,
+  top: 204px,
+  fill: c.ui.ink-tertiary,
+  contents: "390 × 844",
+  font-size: 11,
+  font-family: "SF Pro Text",
+  font-style: "Regular"
+}
+
+export captionStrong = text {
+  left: 40px,
+  top: 236px,
+  fill: c.ui.ink-secondary,
+  contents: "Selected",
+  font-size: 11,
+  font-family: "SF Pro Text",
+  font-style: "Medium"
+}
+
+// Comandos y salida del CLI.
+export mono = text {
+  left: 40px,
+  top: 268px,
+  fill: c.ui.ink,
+  contents: "npm install --global @elyx-design/cli",
+  font-size: 11.5,
+  font-family: "Menlo",
+  font-style: "Regular"
+}

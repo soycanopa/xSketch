@@ -1,0 +1,78 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/recursos/iconos/check.svg" as checkIcon
+import "diseno/recursos/iconos/menos.svg" as minusIcon
+
+// Casilla de elemento, archivo o todo. Marcada, sin marcar e intermedia (RF-13).
+@variants(off, mixed)
+export checkbox = frame {
+  left: 40px,
+  top: 40px,
+  width: 18px,
+  height: 18px,
+  fill: c.ui.accent,
+  border: {color: c.ui.accent, width: 1.5px},
+  corner-radius: 6px,
+  children: mark,
+
+  mark = asset {
+    left: 2px,
+    top: 2px,
+    width: 14px,
+    height: 14px,
+    fill: c.ui.on-accent,
+    contents: checkIcon
+  }
+}
+
+export off = frame : checkbox {
+  left: 100px,
+  top: 40px,
+  border[0].color: c.ui.line-strong,
+  fill[0].color: c.ui.surface,
+
+  mark {
+    display: .none
+  }
+}
+
+export mixed = frame : checkbox {
+  left: 160px,
+  top: 40px,
+
+  mark {
+    contents: minusIcon
+  }
+}
+
+// Opción única, para destino y modo.
+@variants(radioOff)
+export radio = frame {
+  left: 40px,
+  top: 90px,
+  width: 18px,
+  height: 18px,
+  fill: c.ui.accent,
+  border: {color: c.ui.accent, width: 1.5px},
+  corner-radius: 9px,
+  children: dot,
+
+  dot = frame {
+    left: 6px,
+    top: 6px,
+    width: 6px,
+    height: 6px,
+    fill: c.ui.on-accent,
+    corner-radius: 3px
+  }
+}
+
+export radioOff = frame : radio {
+  left: 100px,
+  top: 90px,
+  border[0].color: c.ui.line-strong,
+  fill[0].color: c.ui.surface,
+
+  dot {
+    display: .none
+  }
+}

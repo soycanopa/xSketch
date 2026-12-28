@@ -1,0 +1,127 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/recursos/iconos/todo.svg" as gridIcon
+import "diseno/recursos/iconos/lista.svg" as listIcon
+
+// Un eje de contexto y sus valores (RF-14). La primera opción está elegida.
+export segments = frame {
+  left: 40px,
+  top: 40px,
+  width: 200px,
+  height: 32px,
+  layout: {stack: {align-items: .stretch, item-gap: 2px}},
+  fill: c.ui.control,
+  corner-radius: 16px,
+  padding: 3px,
+  children: [first, second],
+
+  first = frame {
+    width: 50%,
+    height: 26px,
+    layout: {
+      stack: {
+        justify-content: .center,
+        align-items: .center,
+        align-content: .center
+      }
+    },
+    fill: c.ui.control-selected,
+    shadow: {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 12.1569%),
+        offset: point(0px, 1px),
+        blur-radius: 3px
+      }
+    },
+    corner-radius: 13px,
+    children: label,
+
+    label = text : t.strong {
+      contents: "Light",
+      font-size: 12
+    }
+  }
+
+  second = frame {
+    width: 50%,
+    height: 26px,
+    layout: {
+      stack: {
+        justify-content: .center,
+        align-items: .center,
+        align-content: .center
+      }
+    },
+    corner-radius: 13px,
+    children: label,
+
+    label = text : t.strong {
+      contents: "Dark",
+      font-size: 12,
+      fill[0].color: c.ui.ink-secondary
+    }
+  }
+}
+
+// Miniaturas o lista (RF-15).
+@variants(viewSwitchList)
+export viewSwitch = frame {
+  left: 40px,
+  top: 100px,
+  width: 76px,
+  height: 36px,
+  fill: c.ui.control,
+  corner-radius: 18px,
+  children: [thumb, gridGlyph, listGlyph],
+
+  thumb = frame {
+    left: 3px,
+    top: 3px,
+    width: 35px,
+    height: 30px,
+    fill: c.ui.control-selected,
+    shadow: {
+      drop-shadow: {
+        color: rgb(0%, 0%, 0%, 12.1569%),
+        offset: point(0px, 1px),
+        blur-radius: 3px
+      }
+    },
+    corner-radius: 15px
+  }
+
+  gridGlyph = asset {
+    left: 12px,
+    top: 10px,
+    width: 16px,
+    height: 16px,
+    fill: c.ui.ink,
+    contents: gridIcon
+  }
+
+  listGlyph = asset {
+    left: 48px,
+    top: 10px,
+    width: 16px,
+    height: 16px,
+    fill: c.ui.ink-tertiary,
+    contents: listIcon
+  }
+}
+
+export viewSwitchList = frame : viewSwitch {
+  left: 140px,
+  top: 100px,
+
+  listGlyph {
+    fill[0].color: c.ui.ink
+  }
+
+  gridGlyph {
+    fill[0].color: c.ui.ink-tertiary
+  }
+
+  thumb {
+    left: 38px
+  }
+}
