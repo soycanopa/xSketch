@@ -1,0 +1,124 @@
+import "diseno/tokens/colores.elyx" as c
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/componentes/carpeta.elyx" as folders
+import "diseno/recursos/ilustraciones/puntos.svg" as dotsSvg
+
+// Fondo punteado, como el lienzo, con la carpeta del proyecto.
+@variants(heroEmpty)
+export hero = frame {
+  left: 40px,
+  top: 40px,
+  width: 440px,
+  height: 280px,
+  fill: c.ui.sunken,
+  overflow: .clip,
+  children: [dots, fade, art],
+
+  dots = asset {
+    left: 0px,
+    top: 0px,
+    width: 440px,
+    height: 280px,
+    opacity: 0.12,
+    fill: c.ui.ink,
+    contents: dotsSvg
+  }
+
+  fade = frame {
+    left: 0px,
+    top: 160px,
+    width: 440px,
+    height: 120px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [stop(0%, opacity(c.ui.surface, 0%)), stop(100%, c.ui.surface)]
+      }
+    }
+  }
+
+  art = frame : folders.folder {
+    left: 120px,
+    top: 64px
+  }
+}
+
+export heroEmpty = frame : hero {
+  left: 520px,
+  top: 40px,
+  height: 240px,
+
+  @with-variant(folders.folderEmpty)
+  art {
+    top: 24px
+  }
+
+  fade {
+    top: 120px
+  }
+}
+
+// Lo que respondió el CLI, tal cual.
+export heroTerminal = frame {
+  left: 40px,
+  top: 380px,
+  width: 440px,
+  height: 240px,
+  fill: c.ui.sunken,
+  overflow: .clip,
+  children: [dots, fade, terminal],
+
+  dots = asset {
+    left: 0px,
+    top: 0px,
+    width: 440px,
+    height: 280px,
+    opacity: 0.12,
+    fill: c.ui.ink,
+    contents: dotsSvg
+  }
+
+  fade = frame {
+    left: 0px,
+    top: 120px,
+    width: 440px,
+    height: 120px,
+    fill: {
+      linear-gradient: {
+        angle: 180deg,
+        stops: [stop(0%, opacity(c.ui.surface, 0%)), stop(100%, c.ui.surface)]
+      }
+    }
+  }
+
+  terminal = frame {
+    left: 60px,
+    top: 76px,
+    width: 320px,
+    height: 104px,
+    layout: {stack: {direction: .column, item-gap: 10px}},
+    fill: rgb(8.6275%, 8.6275%, 8.2353%),
+    border: rgb(100%, 100%, 100%, 14.1176%),
+    shadow: {
+      drop-shadow: {
+        color: c.ui.shadow,
+        offset: point(0px, 10px),
+        blur-radius: 28px
+      }
+    },
+    corner-radius: 14px,
+    padding: 18px,
+    children: [prompt, answer],
+
+    prompt = text : t.mono {
+      contents: "$ elyx -V",
+      fill[0].color: rgb(95.6863%, 95.6863%, 94.902%)
+    }
+
+    answer = text : t.mono {
+      width: 100%,
+      contents: "command not found: elyx",
+      fill[0].color: rgb(100%, 61.1765%, 59.2157%)
+    }
+  }
+}

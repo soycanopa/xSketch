@@ -1,0 +1,161 @@
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/componentes/boton.elyx" as b
+import "diseno/componentes/ventana.elyx" as w
+import "diseno/componentes/fila.elyx" as r
+import "diseno/componentes/carpeta.elyx" as folders
+import "diseno/componentes/aviso.elyx" as n
+import "diseno/bloques/portada.elyx" as h
+
+// Primera vez: todavía no hay carpeta (RF-01).
+export home = frame : w.compactWindow {
+  left: 100px,
+  top: 100px,
+  overrides: [
+    insert(heroArea, after = .nil),
+    insert(content, after = w.compactWindow.lights),
+    insert(status, after = content)
+  ],
+
+  heroArea = frame : h.hero {
+    left: 0px,
+    top: 0px,
+
+    @with-variant(folders.folderGlass)
+    art {}
+  }
+
+  content = frame {
+    left: 32px,
+    top: 304px,
+    width: 376px,
+    height: 252px,
+    layout: {
+      stack: {
+        direction: .column,
+        justify-content: .space-between,
+        item-gap: 12px
+      }
+    },
+    children: [words, choose],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 12px}},
+      children: [titleText, bodyText],
+
+      titleText = text : t.title {
+        width: 100%,
+        contents: "Bring your Elyx designs\ninto Sketch"
+      }
+
+      bodyText = text : t.body {
+        width: 100%,
+        contents: "Choose a project folder and pick what you need.\nIt arrives as native layers you can edit."
+      }
+    }
+
+    choose = frame : b.primary {
+      width: 100%,
+      height: 44px
+    }
+  }
+
+  status = frame : n.cliStatus {
+    left: 32px,
+    top: 576px
+  }
+}
+
+// Con una carpeta recordada (RF-07).
+export homeRecent = frame : w.compactWindow {
+  left: 640px,
+  top: 100px,
+  overrides: [
+    insert(heroArea, after = .nil),
+    insert(content, after = w.compactWindow.lights),
+    insert(status, after = content)
+  ],
+
+  heroArea = frame : h.hero {
+    left: 0px,
+    top: 0px,
+
+    @with-variant(folders.folderGlass)
+    art {}
+  }
+
+  content = frame {
+    left: 32px,
+    top: 304px,
+    width: 376px,
+    height: 252px,
+    layout: {stack: {direction: .column, justify-content: .space-between}},
+    children: [words, actions],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 14px}},
+      children: [titleText, project],
+
+      titleText = text : t.title {
+        width: 100%,
+        contents: "Continue with Harbor?"
+      }
+
+      project = frame : r.projectRow {
+        width: 100%,
+
+        chevron {
+          display: .none
+        }
+
+        texts {
+          pathText {
+            contents: "~/Design/harbor · 42 items"
+          }
+        }
+      }
+    }
+
+    actions = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: [open, choose],
+
+      open = frame : b.primary {
+        width: 100%,
+        height: 44px,
+
+        glyph {
+          display: .none
+        }
+
+        label {
+          contents: "Open Harbor"
+        }
+      }
+
+      choose = frame : b.secondary {
+        width: 100%,
+        height: 44px
+      }
+    }
+  }
+
+  status = frame : n.cliStatus {
+    left: 32px,
+    top: 576px
+  }
+}
+
+@with-context(appearance="dark")
+export homeDark = frame : home {
+  left: 100px,
+  top: 820px
+}
+
+@with-context(appearance="dark")
+export homeRecentDark = frame : homeRecent {
+  left: 640px,
+  top: 820px
+}
