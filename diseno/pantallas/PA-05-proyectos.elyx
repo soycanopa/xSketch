@@ -1,0 +1,84 @@
+import "diseno/componentes/tipografia.elyx" as t
+import "diseno/componentes/boton.elyx" as b
+import "diseno/componentes/ventana.elyx" as w
+import "diseno/componentes/fila.elyx" as r
+
+// La carpeta tiene varios elyx.json (RF-03).
+export projects = frame : w.compactWindow {
+  left: 100px,
+  top: 100px,
+  overrides: [insert(content, after = w.compactWindow.lights)],
+
+  content = frame {
+    left: 32px,
+    top: 64px,
+    width: 376px,
+    height: 524px,
+    layout: {stack: {direction: .column, justify-content: .space-between}},
+    children: [words, choose],
+
+    words = frame {
+      width: 100%,
+      layout: {stack: {direction: .column, item-gap: 10px}},
+      children: [titleText, bodyText, gap, one, two, three],
+
+      titleText = text : t.title {
+        width: 100%,
+        contents: "Which project?"
+      }
+
+      bodyText = text : t.body {
+        width: 100%,
+        contents: "This folder has 3 Elyx projects."
+      }
+
+      gap = frame {
+        width: 100%,
+        height: 6px
+      }
+
+      one = frame : r.projectRow {
+        width: 100%
+      }
+
+      two = frame : r.projectRow {
+        width: 100%,
+
+        texts {
+          nameText {
+            contents: "Harbor Crew"
+          }
+
+          pathText {
+            contents: "apps/crew"
+          }
+        }
+      }
+
+      three = frame : r.projectRow {
+        width: 100%,
+
+        texts {
+          nameText {
+            contents: "Tide Design System"
+          }
+
+          pathText {
+            contents: "packages/tide"
+          }
+        }
+      }
+    }
+
+    choose = frame : b.secondary {
+      width: 100%,
+      height: 44px
+    }
+  }
+}
+
+@with-context(appearance="dark")
+export projectsDark = frame : projects {
+  left: 640px,
+  top: 100px
+}
